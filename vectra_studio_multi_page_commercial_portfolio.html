@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VECTRA STUDIO — Singapore Commercial &amp; Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            editorial: ['Syne', 'Space Grotesk', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111113',
+            accent: {
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #fafafa;
+      overflow-x: hidden;
+    }
+    .page-view {
+      animation: pageFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .campaign-card:hover .campaign-art {
+      transform: scale(1.05);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(10px);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    .reel-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 240px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent-500/30 selection:text-accent-400 min-h-screen flex flex-col">
+
+  <!-- Persistent Fixed Top Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 w-full bg-obsidian/85 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="#home" class="font-editorial text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5 group">
+          <span class="w-2.5 h-2.5 rounded-sm bg-accent-500 group-hover:rotate-45 transition-transform"></span>
+          VECTRA<span class="text-zinc-500 font-display font-semibold text-sm tracking-widest ml-0.5">STUDIO</span>
+        </a>
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-500"></span>
+          Sample Concept • Advertisement
+        </span>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+        <a href="#home" data-nav="home" class="nav-link hover:text-white transition py-1 border-b-2 border-transparent">Home</a>
+        <a href="#work" data-nav="work" class="nav-link hover:text-white transition py-1 border-b-2 border-transparent">Work</a>
+        <a href="#services" data-nav="services" class="nav-link hover:text-white transition py-1 border-b-2 border-transparent">Services</a>
+        <a href="#about" data-nav="about" class="nav-link hover:text-white transition py-1 border-b-2 border-transparent">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link hover:text-white transition py-1 border-b-2 border-transparent">Contact</a>
+        <a href="#contact" class="ml-2 px-5 py-2.5 rounded-full bg-accent-500 hover:bg-accent-600 text-obsidian font-display font-bold text-xs tracking-wide transition shadow-lg shadow-accent-500/20">
+          Start a Brief
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-900 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-800 bg-obsidian px-4 py-4 space-y-1.5 text-sm font-medium">
+      <div class="pb-2 mb-2 border-b border-zinc-800">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-500"></span>
+          Sample Concept • Advertisement
+        </span>
+      </div>
+      <a href="#home" data-nav="home" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-300 hover:bg-zinc-900">Home</a>
+      <a href="#work" data-nav="work" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-300 hover:bg-zinc-900">Work</a>
+      <a href="#services" data-nav="services" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-300 hover:bg-zinc-900">Services</a>
+      <a href="#about" data-nav="about" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-300 hover:bg-zinc-900">About</a>
+      <a href="#contact" data-nav="contact" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-300 hover:bg-zinc-900">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="appRoot" class="flex-1 pt-16 sm:pt-20"></main>
+
+  <!-- Persistent Sleek Footer -->
+  <footer class="border-t border-zinc-900 bg-obsidian mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 space-y-4">
+          <a href="#home" class="font-editorial text-2xl font-extrabold tracking-tight text-white inline-flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-accent-500"></span>
+            VECTRA STUDIO
+          </a>
+          <p class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Independent Singapore creative studio crafting high-impact commercial films, brand launches, and paid social systems built for APAC growth.
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-500">
+            Sample Concept • Advertisement Portfolio
+          </span>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Navigate</p>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#home" class="hover:text-white transition">Home</a></li>
+            <li><a href="#work" class="hover:text-white transition">Work</a></li>
+            <li><a href="#services" class="hover:text-white transition">Services</a></li>
+            <li><a href="#about" class="hover:text-white transition">About</a></li>
+            <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Singapore Studio</p>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li>78 Yong Siak Street, #02-14</li>
+            <li>Tiong Bahru, Singapore 163078</li>
+            <li><button type="button" onclick="copyEmail('hello@vectrastudio.sample')" class="text-accent-400 hover:underline">hello@vectrastudio.sample</button></li>
+            <li class="text-xs text-zinc-500">Mon – Fri &bull; 9:30 AM – 6:30 PM SGT</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Social</p>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a></li>
+            <li><a href="https://vimeo.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Vimeo</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">LinkedIn</a></li>
+            <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <p>&copy; 2026 VECTRA STUDIO Pte. Ltd. (Fictional sample brand for client demonstration).</p>
+        <p>Built as a single-file multi-page SPA demo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Showreel Preview Modal -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 modal-backdrop">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-surface border border-zinc-800 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+          <span class="font-display font-semibold text-sm text-white">VECTRA STUDIO — 2026 Commercial Showreel (Demo Frame)</span>
+        </div>
+        <button type="button" onclick="closeReelModal()" aria-label="Close showreel" class="w-8 h-8 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="relative aspect-video bg-obsidian overflow-hidden flex items-center justify-center">
+        <div class="reel-glow absolute w-96 h-96 rounded-full bg-gradient-to-tr from-accent-600/40 via-amber-500/20 to-transparent blur-3xl"></div>
+        <div class="relative z-10 text-center space-y-4 px-6">
+          <p class="font-mono text-xs tracking-[0.3em] text-accent-400 uppercase">00:18 / 01:15 &bull; 4K ANAMORPHIC</p>
+          <p class="font-editorial text-3xl sm:text-5xl font-extrabold text-white tracking-tight">KOVA &bull; SOLIS &bull; AURA</p>
+          <p class="text-sm text-zinc-400 max-w-md mx-auto">Simulated showreel preview. Embed your Vimeo, YouTube, or MP4 commercial reel here when handing off to a client.</p>
+          <div class="w-56 sm:w-80 h-1 bg-zinc-800 rounded-full mx-auto overflow-hidden mt-4">
+            <div class="h-full w-2/5 bg-accent-500 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-full bg-white text-obsidian text-xs sm:text-sm font-semibold shadow-2xl">
+    <svg class="w-4 h-4 text-accent-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // 1. DATA: Campaigns, Services, Pricing, FAQs, Team
+    // ------------------------------------------------------------------
+    const campaigns = [
+      {
+        id: 'kova-cold-brew',
+        client: 'KOVA COFFEE',
+        title: 'First Sip Energy',
+        category: 'Social Ads',
+        year: '2026',
+        role: 'Creative Direction, Production & Paid Cuts',
+        metric: '3.4x ROAS',
+        gradient: 'from-amber-600 via-orange-700 to-zinc-950',
+        svg: `<svg class="w-28 h-28 text-white/30" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="18"/><line x1="16" y1="50" x2="84" y2="50"/><line x1="50" y1="16" x2="50" y2="84"/></svg>`,
+        deliverables: '1 Hero Film (30s) • 9 Paid Social Cuts (9:16 & 4:5) • 12 Macro Stills',
+        challenge: 'Kova needed to break through crowded cold-brew feeds on TikTok and Meta during peak summer retail launch in Singapore.',
+        direction: 'Hyper-tactile macro ice drops, crisp ASMR can cracks, and kinetic orange-on-obsidian typography built to arrest attention inside the first 1.5 seconds.',
+        execution: 'Shot in a single 10-hour Tiong Bahru studio day using a phantom high-speed rig, then edited into 9 modular hook/CTA variants for continuous Meta & TikTok A/B testing.',
+        results: 'Achieved 3.4x blended ROAS, 4.1% average CTR, and sold through the initial 14,000-can run in three weeks.'
+      },
+      {
+        id: 'solis-serum',
+        client: 'SOLIS SKINCARE',
+        title: 'Glass Skin Ritual',
+        category: 'Product Film',
+        year: '2026',
+        role: 'Art Direction & Tabletop Cinematography',
+        metric: '2.1M Views',
+        gradient: 'from-rose-500/80 via-orange-500/60 to-zinc-950',
+        svg: `<svg class="w-28 h-28 text-white/30" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 100 100"><rect x="30" y="18" width="40" height="64" rx="20"/><circle cx="50" cy="50" r="11"/></svg>`,
+        deliverables: '45s Brand Film • 6 Looping Cinemagraphs • 18 PDP Product Stills',
+        challenge: 'Elevate Solis’s flagship vitamin-C serum to compete visually with global luxury skincare while staying authentic for Gen-Z buyers.',
+        direction: 'Golden-hour glass prism refractions, warm travertine stone textures, and slow-motion serum sweeps evoking calm morning rituals.',
+        execution: 'Paired custom frosted acrylic risers with tungsten rim lighting to create effortless luminous reflections without heavy CGI.',
+        results: 'Generated 2.1M organic & paid views across Reels and drove a +42% lift in product page conversion rate.'
+      },
+      {
+        id: 'nexus-commute',
+        client: 'NEXUS GEAR',
+        title: 'Built for the Commute',
+        category: 'Brand Launch',
+        year: '2026',
+        role: 'Campaign Strategy & Full-Funnel Launch',
+        metric: '48% Lower CPA',
+        gradient: 'from-zinc-700 via-zinc-900 to-black',
+        svg: `<svg class="w-28 h-28 text-accent-400/45" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 100 100"><polygon points="50,12 88,50 50,88 12,50"/><circle cx="50" cy="50" r="12"/></svg>`,
+        deliverables: '60s Launch Anthem • Landing Page Hero Loop • 15 Performance Ads',
+        challenge: 'Launch a modular commuter backpack to skeptical Singapore professionals overwhelmed by identical Kickstarter-style brands.',
+        direction: 'Real MRT-to-office pacing showing instant rainproofing, magnetic quick-access pockets, and laptop protection in downpour conditions.',
+        execution: 'Filmed on location across Raffles Place and Tanjong Pagar at dawn, paired with studio durability cutdowns for retargeting.',
+        results: 'Cut customer acquisition cost by 48% on Meta and drove 1,850 pre-orders within the first seven days.'
+      },
+      {
+        id: 'aura-silence',
+        client: 'AURA AUDIO',
+        title: 'Mute the City',
+        category: 'Out-of-Home',
+        year: '2025',
+        role: 'Cinema Spot & DOOH Creative',
+        metric: '4.2M Reach',
+        gradient: 'from-orange-500 via-zinc-900 to-black',
+        svg: `<svg class="w-28 h-28 text-white/30" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 100 100"><path d="M12 50 Q31 18 50 50 T88 50"/><path d="M12 64 Q31 32 50 64 T88 64"/></svg>`,
+        deliverables: 'Orchard Road DOOH Loops • 45s Spot • YouTube Bumper Series',
+        challenge: 'Visually communicate active noise cancellation on silent Out-of-Home digital billboards without relying on cluttered spec text.',
+        direction: 'Chaotic visual city traffic abruptly collapsing into serene geometric soundwaves the moment the subject puts on the earbuds.',
+        execution: 'Designed bold high-contrast vertical motion loops specifically calibrated for Orchard Road LED screen viewing distances.',
+        results: '4.2M unique APAC reach and Aura’s #1 highest-converting launch weekend in Singapore.'
+      },
+      {
+        id: 'peak-marina',
+        client: 'PEAK RUN',
+        title: '5AM Marina Loop',
+        category: 'Social Ads',
+        year: '2026',
+        role: 'Documentary Direction & Paid Social Cuts',
+        metric: '+68% CTR',
+        gradient: 'from-emerald-600/70 via-zinc-900 to-obsidian',
+        svg: `<svg class="w-28 h-28 text-white/30" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 100 100"><polyline points="12,72 36,42 54,58 88,22"/><circle cx="88" cy="22" r="6"/></svg>`,
+        deliverables: '12 TikTok/Reels Native Ads • Founder Story Cut • Strava Teaser',
+        challenge: 'Build authentic hype for Peak Run’s carbon-plated marathon shoe among local Singapore running clubs.',
+        direction: 'Handheld dawn cinematography capturing wet asphalt, neon skyline reflections, and unscripted runner reflections.',
+        execution: 'Followed 4 local club pacers through Marina Bay at 5AM using compact gimbals to keep the energy raw and believable.',
+        results: 'Lifted click-through rate by 68% compared to previous studio-only shoe drop campaigns.'
+      },
+      {
+        id: 'atelier-botanica',
+        client: 'ATELIER BOTANICA',
+        title: 'Nocturne Fragrance',
+        category: 'Product Film',
+        year: '2025',
+        role: 'Concept, Lighting & Print Retouching',
+        metric: '3.1x Save Rate',
+        gradient: 'from-indigo-700/70 via-zinc-900 to-black',
+        svg: `<svg class="w-28 h-28 text-accent-400/40" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 100 100"><rect x="24" y="24" width="52" height="52" rx="10"/><line x1="24" y1="50" x2="76" y2="50"/><line x1="50" y1="24" x2="50" y2="76"/></svg>`,
+        deliverables: '30s Mood Film • 24 Retail & OOH Stills • Packaging Visual Guide',
+        challenge: 'Position a new Singapore niche fragrance house for boutique department store placement and editorial press.',
+        direction: 'Chiaroscuro shadow play, brushed dark glass, and restrained silver-orange typography evoking tropical midnight rain.',
+        execution: 'Combined practical mist rigs with precision tabletop lighting to deliver cinematic depth straight out of camera.',
+        results: '3.1x Instagram save rate on launch carousels and secured 12 regional boutique stockists.'
+      }
+    ];
+
+    const servicesList = [
+      {
+        num: '01',
+        title: 'Campaign Strategy',
+        timeline: '1 – 2 Weeks',
+        desc: 'Consumer insight sprints, hook scripting, channel architecture, and creative briefs engineered around measurable revenue or awareness KPIs.',
+        items: ['Creative Positioning & Messaging', 'Paid Social Hook Matrices', 'Storyboards & Animatics', 'Channel Rollout Blueprint']
+      },
+      {
+        num: '02',
+        title: 'Commercial Production',
+        timeline: '2 – 4 Weeks',
+        desc: 'End-to-end 4K cinema shoots, tabletop macro product lighting, casting, set design, colour grading, and custom sound design.',
+        items: ['Director, DP & Full Crew', 'Studio & On-Location Shoots', 'Motion Control Product Work', 'Grade, Sound & Master Cuts']
+      },
+      {
+        num: '03',
+        title: 'Paid Social Creative',
+        timeline: '1 Week Turnaround',
+        desc: 'High-velocity modular ad libraries built for Meta, TikTok, and YouTube Shorts so your media buyers can test hooks without burning out.',
+        items: ['9:16, 4:5 & 16:9 Exports', 'A/B Hook & Offer Variations', 'Kinetic Caption Design', 'Creator-Style Hybrid Edits']
+      },
+      {
+        num: '04',
+        title: 'Brand Identity & Launch',
+        timeline: '3 – 6 Weeks',
+        desc: 'Visual systems, launch films, packaging photography, and OOH digital billboard assets that make new brands look established on day one.',
+        items: ['Campaign Key Visuals', 'DOOH & Retail Display Kits', 'Launch Landing Page Assets', 'Editorial Photo Libraries']
+      }
+    ];
+
+    const faqs = [
+      {
+        q: 'How fast can you take a campaign from brief to final launch?',
+        a: 'Social Ad Sprints typically ship in 7–10 business days. Full commercial productions and brand launches generally run 3–5 weeks depending on casting, location permits, and post-production complexity.'
+      },
+      {
+        q: 'Do we get all aspect ratios for Meta, TikTok, and YouTube?',
+        a: 'Yes. Every production is framed safely for multi-platform delivery so you receive master cuts in 16:9, 4:5, and 9:16 without awkward cropping.'
+      },
+      {
+        q: 'Can you work directly with our in-house performance marketing team?',
+        a: 'Absolutely. We regularly collaborate with media buyers to script specific hook tests, review thumb-stop and hold-rate data, and cut winning variations.'
+      },
+      {
+        q: 'Are talent fees and studio rentals included in the sample packages?',
+        a: 'Our Sprint package includes our in-house studio setup. Larger Campaign and Retainer packages itemize casting, location permits, and usage rights transparently before any shoot begins.'
+      }
+    ];
+
+    const team = [
+      { initials: 'MK', name: 'Marcus Koh', role: 'Creative Director', bio: 'Former regional agency CD with 10+ years directing consumer launches across Singapore, Tokyo, and Sydney.', grad: 'from-accent-500 to-amber-600' },
+      { initials: 'CL', name: 'Chloe Lin', role: 'Head of Production', bio: 'Runs tight crews, ambitious tabletop rigs, and zero-drama shoot schedules from brief to final colour grade.', grad: 'from-rose-500 to-orange-500' },
+      { initials: 'AR', name: 'Arjun Rao', role: 'Paid Media Lead', bio: 'Translates thumb-stop rates, hook holds, and ROAS trends straight into sharper creative direction.', grad: 'from-zinc-500 to-zinc-700' },
+      { initials: 'HT', name: 'Hannah Tan', role: 'Art Director', bio: 'Specializes in editorial typography, lighting design, and sculptural product worlds that feel unmistakably premium.', grad: 'from-indigo-500 to-accent-500' }
+    ];
+
+    // ------------------------------------------------------------------
+    // 2. STATE & ROUTING
+    // ------------------------------------------------------------------
+    let activeFilter = 'all';
+    const appRoot = document.getElementById('appRoot');
+
+    function parseRoute() {
+      const raw = (window.location.hash || '#home').slice(1);
+      if (raw.startsWith('case/')) {
+        return { page: 'case', id: raw.replace('case/', '') };
+      }
+      const allowed = ['home', 'work', 'services', 'about', 'contact'];
+      return { page: allowed.includes(raw) ? raw : 'home', id: null };
+    }
+
+    function updateActiveNav(page) {
+      const navTarget = page === 'case' ? 'work' : page;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isActive = link.dataset.nav === navTarget;
+        link.classList.toggle('text-white', isActive);
+        link.classList.toggle('border-accent-500', isActive);
+        link.classList.toggle('border-transparent', !isActive);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        const isActive = link.dataset.nav === navTarget;
+        link.classList.toggle('bg-zinc-900', isActive);
+        link.classList.toggle('text-accent-400', isActive);
+      });
+    }
+
+    function renderRoute() {
+      const { page, id } = parseRoute();
+      updateActiveNav(page);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      if (page === 'home') appRoot.innerHTML = renderHome();
+      else if (page === 'work') appRoot.innerHTML = renderWork();
+      else if (page === 'case') appRoot.innerHTML = renderCaseStudy(id);
+      else if (page === 'services') appRoot.innerHTML = renderServices();
+      else if (page === 'about') appRoot.innerHTML = renderAbout();
+      else if (page === 'contact') appRoot.innerHTML = renderContact();
+
+      bindPageEvents(page);
+    }
+
+    // ------------------------------------------------------------------
+    // 3. SHARED CARD HELPER
+    // ------------------------------------------------------------------
+    function campaignCardHTML(c) {
+      return `
+        <a href="#case/${c.id}" class="campaign-card group block rounded-3xl bg-surface border border-zinc-800 hover:border-accent-500/60 overflow-hidden transition flex flex-col">
+          <div class="relative aspect-[16/11] overflow-hidden bg-gradient-to-br ${c.gradient} flex items-center justify-center">
+            <div class="campaign-art transition duration-500 flex items-center justify-center">${c.svg}</div>
+            <span class="absolute top-4 left-4 text-[11px] font-semibold px-3 py-1 rounded-full bg-obsidian/75 backdrop-blur-sm border border-white/10 text-zinc-200">${c.category}</span>
+            <span class="absolute bottom-4 right-4 text-xs font-bold px-3 py-1 rounded-full bg-accent-500 text-obsidian shadow-lg">${c.metric}</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-500">${c.client} &bull; ${c.year}</p>
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-accent-400 transition">${c.title}</h3>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-semibold text-zinc-400 group-hover:text-white transition">
+              <span>Open Case Study</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 4. PAGE TEMPLATES
+    // ------------------------------------------------------------------
+    function renderHome() {
+      const featured = campaigns.slice(0, 3);
+      return `
+        <div class="page-view">
+          <!-- Hero -->
+          <section class="relative overflow-hidden border-b border-zinc-900">
+            <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[440px] rounded-full bg-accent-500/15 blur-[130px]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div class="lg:col-span-7 space-y-7">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium text-zinc-300">
+                  <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                  Singapore Creative Studio &bull; APAC Campaigns
+                </div>
+                <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.03] text-white">
+                  Ads That Hit.<br />
+                  <span class="text-accent-500">Brands That Stick.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
+                  We direct high-impact commercial films, product launches, and paid social creative systems built to stop the scroll and convert across APAC.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <a href="#work" class="px-7 py-3.5 rounded-full bg-accent-500 hover:bg-accent-600 text-obsidian font-display font-bold text-sm transition shadow-lg shadow-accent-500/20">
+                    View Selected Work
+                  </a>
+                  <a href="#contact" class="px-7 py-3.5 rounded-full bg-zinc-900 border border-zinc-700 hover:border-accent-500 text-white font-display font-semibold text-sm transition">
+                    Book a Strategy Call
+                  </a>
+                </div>
+              </div>
+
+              <!-- Showreel Trigger Card -->
+              <div class="lg:col-span-5">
+                <button type="button" onclick="openReelModal()" class="group relative w-full aspect-[4/3] rounded-3xl bg-gradient-to-br from-zinc-800 via-surface to-obsidian border border-zinc-700/80 hover:border-accent-500/70 overflow-hidden shadow-2xl flex items-center justify-center transition text-left">
+                  <div class="reel-glow absolute w-64 h-64 rounded-full bg-accent-500/25 blur-3xl"></div>
+                  <div class="relative z-10 text-center space-y-4 px-6">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-white text-obsidian group-hover:bg-accent-500 group-hover:scale-110 flex items-center justify-center shadow-xl transition">
+                      <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div>
+                      <p class="font-display font-bold text-lg text-white">Watch 2026 Showreel</p>
+                      <p class="text-xs text-zinc-400 mt-0.5">01:15 &bull; Commercials, Product &amp; Social</p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Trust Bar -->
+          <section class="border-b border-zinc-900 bg-obsidian py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <p class="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500 mb-6">Trusted by ambitious Singapore &amp; regional brands</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 items-center justify-items-center text-zinc-500">
+                <span class="font-editorial font-extrabold tracking-widest text-sm hover:text-zinc-200 transition">KOVA COFFEE</span>
+                <span class="font-display font-bold tracking-[0.2em] text-sm hover:text-zinc-200 transition">SOLIS SKINCARE</span>
+                <span class="font-editorial font-extrabold tracking-wider text-sm hover:text-zinc-200 transition">NEXUS GEAR</span>
+                <span class="font-display font-bold tracking-[0.22em] text-sm hover:text-zinc-200 transition">AURA AUDIO</span>
+                <span class="col-span-2 sm:col-span-1 font-editorial font-extrabold tracking-widest text-sm hover:text-zinc-200 transition">PEAK RUN</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Featured Work -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500 mb-2">Featured Work</p>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white tracking-tight">Standout Campaigns</h2>
+              </div>
+              <a href="#work" class="text-sm font-semibold text-accent-400 hover:text-accent-500 transition">View All 6 Campaigns &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              ${featured.map(campaignCardHTML).join('')}
+            </div>
+          </section>
+
+          <!-- Quick Services Overview -->
+          <section class="border-y border-zinc-900 bg-surface/60 py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500 mb-2">Capabilities</p>
+                  <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white tracking-tight">Built for Speed &amp; Craft</h2>
+                </div>
+                <a href="#services" class="text-sm font-semibold text-accent-400 hover:text-accent-500 transition">Explore Packages &rarr;</a>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${servicesList.slice(0, 3).map(s => `
+                  <a href="#services" class="p-7 rounded-3xl bg-obsidian border border-zinc-800 hover:border-accent-500/60 transition space-y-4 group">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent-500/10 text-accent-400 font-display font-bold text-sm">${s.num}</span>
+                    <h3 class="font-display text-xl font-bold text-white group-hover:text-accent-400 transition">${s.title}</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">${s.desc}</p>
+                    <p class="text-xs font-semibold text-zinc-500 pt-2">Typical timeline: ${s.timeline}</p>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Metrics Strip -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              <div class="p-6 rounded-2xl bg-surface border border-zinc-800">
+                <p class="font-display text-3xl sm:text-4xl font-bold text-white">62+</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">Campaigns Launched</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-surface border border-zinc-800">
+                <p class="font-display text-3xl sm:text-4xl font-bold text-accent-500">3.6x</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">Avg. Blended ROAS</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-surface border border-zinc-800">
+                <p class="font-display text-3xl sm:text-4xl font-bold text-white">14</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">Creative Awards</p>
+              </div>
+              <div class="p-6 rounded-2xl bg-surface border border-zinc-800">
+                <p class="font-display text-3xl sm:text-4xl font-bold text-white">92%</p>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">Client Retention</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderWork() {
+      const categories = ['all', 'Social Ads', 'Brand Launch', 'Product Film', 'Out-of-Home'];
+      const filtered = activeFilter === 'all' ? campaigns : campaigns.filter(c => c.category === activeFilter);
+      return `
+        <div class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500 mb-2">Campaign Archive</p>
+              <h1 class="font-editorial text-4xl sm:text-5xl font-extrabold text-white tracking-tight">Selected Work</h1>
+              <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-xl">Filter by commercial format and open any project for its full case study breakdown.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${categories.map(cat => `
+                <button type="button" data-filter="${cat}" class="work-filter-btn px-4 py-2 rounded-full text-xs font-semibold transition ${activeFilter === cat ? 'bg-accent-500 text-obsidian' : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white'}">
+                  ${cat === 'all' ? 'All' : cat}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            ${filtered.map(campaignCardHTML).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCaseStudy(id) {
+      const idx = campaigns.findIndex(c => c.id === id);
+      const c = campaigns[idx !== -1 ? idx : 0];
+      const next = campaigns[((idx !== -1 ? idx : 0) + 1) % campaigns.length];
+      return `
+        <div class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+          <a href="#work" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 hover:text-white transition">
+            &larr; Back to Campaign Archive
+          </a>
+
+          <!-- Hero Banner -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-accent-500/15 border border-accent-500/20 text-accent-400 text-xs font-bold">${c.category}</span>
+              <span class="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-white text-xs font-bold">${c.metric}</span>
+            </div>
+            <h1 class="font-editorial text-4xl sm:text-6xl font-extrabold text-white tracking-tight">${c.title}</h1>
+          </div>
+
+          <div class="aspect-[16/9] rounded-3xl overflow-hidden border border-zinc-800 bg-gradient-to-br ${c.gradient} flex items-center justify-center">
+            <div class="scale-125">${c.svg}</div>
+          </div>
+
+          <!-- Metadata Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-surface border border-zinc-800 text-sm">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Client</p>
+              <p class="font-semibold text-white">${c.client}</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Year</p>
+              <p class="font-semibold text-white">${c.year}</p>
+            </div>
+            <div class="col-span-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Role &amp; Deliverables</p>
+              <p class="font-semibold text-white">${c.role}</p>
+              <p class="text-xs text-zinc-400 mt-1">${c.deliverables}</p>
+            </div>
+          </div>
+
+          <!-- Narrative Sections -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 sm:p-8 rounded-3xl bg-surface border border-zinc-800 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">01 / The Challenge</p>
+              <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">${c.challenge}</p>
+            </div>
+            <div class="p-6 sm:p-8 rounded-3xl bg-surface border border-zinc-800 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-400">02 / Creative Direction</p>
+              <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">${c.direction}</p>
+            </div>
+            <div class="p-6 sm:p-8 rounded-3xl bg-surface border border-zinc-800 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">03 / Execution</p>
+              <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">${c.execution}</p>
+            </div>
+            <div class="p-6 sm:p-8 rounded-3xl bg-accent-500/10 border border-accent-500/25 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-400">04 / Measurable Results</p>
+              <p class="text-sm sm:text-base text-white font-medium leading-relaxed">${c.results}</p>
+            </div>
+          </div>
+
+          <!-- Next Campaign Bar -->
+          <div class="pt-6 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <a href="#contact" class="px-6 py-3 rounded-full bg-zinc-900 border border-zinc-700 hover:border-accent-500 text-white text-xs font-bold transition text-center">
+              Request Similar Campaign
+            </a>
+            <a href="#case/${next.id}" class="inline-flex items-center justify-between gap-4 px-6 py-3.5 rounded-full bg-accent-500 hover:bg-accent-600 text-obsidian font-display font-bold text-sm transition">
+              <span>Next: ${next.title}</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServices() {
+      return `
+        <div class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-20">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500">Services &amp; Packages</p>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-extrabold text-white tracking-tight">Commercial Creative, End to End.</h1>
+            <p class="text-sm sm:text-base text-zinc-400">Clear deliverables, fast turnarounds, and pricing structured for scaling consumer brands.</p>
+          </div>
+
+          <!-- 4 Core Offerings -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            ${servicesList.map(s => `
+              <div class="p-8 rounded-3xl bg-surface border border-zinc-800 space-y-5">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-accent-500/10 text-accent-400 font-display font-bold text-xs">${s.num}</span>
+                  <span class="text-xs font-medium text-zinc-500">Timeline: ${s.timeline}</span>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-white">${s.title}</h2>
+                <p class="text-sm text-zinc-400 leading-relaxed">${s.desc}</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-zinc-800/80 text-xs text-zinc-300">
+                  ${s.items.map(i => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent-500"></span>${i}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 3-Tier Pricing -->
+          <div class="space-y-8">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500 mb-2">Sample Agency Pricing</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white tracking-tight">Engagement Packages</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+              <div class="p-8 rounded-3xl bg-surface border border-zinc-800 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                  <p class="text-xs font-bold uppercase tracking-widest text-zinc-400">Sprint</p>
+                  <p class="font-display text-4xl font-bold text-white">S$3,800</p>
+                  <p class="text-sm text-zinc-400">Ideal for testing fresh paid social hooks fast.</p>
+                  <ul class="space-y-2 text-sm text-zinc-300 pt-2">
+                    <li>&bull; 1 half-day studio shoot</li>
+                    <li>&bull; 6 vertical ad variations</li>
+                    <li>&bull; Subtitled Meta &amp; TikTok exports</li>
+                  </ul>
+                </div>
+                <a href="#contact" class="w-full py-3 rounded-full bg-zinc-900 border border-zinc-700 hover:border-accent-500 text-white text-center text-sm font-semibold transition">Book Sprint</a>
+              </div>
+
+              <div class="p-8 rounded-3xl bg-gradient-to-b from-accent-500/15 to-surface border border-accent-500/60 flex flex-col justify-between space-y-6 relative">
+                <span class="absolute top-6 right-6 px-3 py-1 rounded-full bg-accent-500 text-obsidian text-[11px] font-bold">Most Popular</span>
+                <div class="space-y-4">
+                  <p class="text-xs font-bold uppercase tracking-widest text-accent-400">Campaign</p>
+                  <p class="font-display text-4xl font-bold text-white">S$9,500</p>
+                  <p class="text-sm text-zinc-300">Full hero commercial film + launch ad suite.</p>
+                  <ul class="space-y-2 text-sm text-zinc-200 pt-2">
+                    <li>&bull; Creative direction &amp; scripting</li>
+                    <li>&bull; Full-day 4K cinema crew</li>
+                    <li>&bull; Hero film + 12 social cuts + 12 stills</li>
+                  </ul>
+                </div>
+                <a href="#contact" class="w-full py-3 rounded-full bg-accent-500 hover:bg-accent-600 text-obsidian text-center text-sm font-bold transition">Start Campaign</a>
+              </div>
+
+              <div class="p-8 rounded-3xl bg-surface border border-zinc-800 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                  <p class="text-xs font-bold uppercase tracking-widest text-zinc-400">Retainer</p>
+                  <p class="font-display text-4xl font-bold text-white">S$6,200<span class="text-base text-zinc-500 font-normal">/mo</span></p>
+                  <p class="text-sm text-zinc-400">Ongoing creative production for growth teams.</p>
+                  <ul class="space-y-2 text-sm text-zinc-300 pt-2">
+                    <li>&bull; Monthly shoot day + refresh edits</li>
+                    <li>&bull; Bi-weekly performance hook reviews</li>
+                    <li>&bull; Priority 5-day edit turnaround</li>
+                  </ul>
+                </div>
+                <a href="#contact" class="w-full py-3 rounded-full bg-zinc-900 border border-zinc-700 hover:border-accent-500 text-white text-center text-sm font-semibold transition">Inquire Retainer</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive FAQ Accordion -->
+          <div class="max-w-3xl space-y-6">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500 mb-2">FAQ</p>
+              <h2 class="font-editorial text-3xl font-bold text-white">Common Questions</h2>
+            </div>
+            <div class="space-y-3" id="faqList">
+              ${faqs.map((f, i) => `
+                <div class="faq-item rounded-2xl bg-surface border border-zinc-800 overflow-hidden ${i === 0 ? 'open' : ''}">
+                  <button type="button" class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+                    <span class="font-display font-semibold text-sm sm:text-base text-white">${f.q}</span>
+                    <span class="faq-icon text-accent-400 text-xl font-bold transition-transform duration-200">+</span>
+                  </button>
+                  <div class="faq-content">
+                    <p class="px-6 pb-5 text-sm text-zinc-400 leading-relaxed">${f.a}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbout() {
+      const steps = [
+        { n: '01', t: 'Discovery', d: 'Audit your category, past ad metrics, and audience triggers to lock down one sharp message.' },
+        { n: '02', t: 'Concept', d: 'Moodboards, hook scripts, lighting treatments, and shot lists built for multi-platform framing.' },
+        { n: '03', t: 'Production', d: 'Tight studio or location shoots across Singapore with zero wasted frames and fast selects.' },
+        { n: '04', t: 'Launch & Optimize', d: 'Modular exports, A/B hook cuts, and post-launch creative iteration guided by real data.' }
+      ];
+      return `
+        <div class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-20">
+          <!-- Manifesto -->
+          <section class="max-w-4xl space-y-6">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500">About VECTRA STUDIO</p>
+            <h1 class="font-editorial text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.06]">
+              Cinema-grade craft meets <span class="text-accent-500">performance discipline.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-zinc-400 leading-relaxed">
+              Founded in Tiong Bahru, Singapore, VECTRA STUDIO bridges the gap between slow traditional ad agencies and disposable UGC clips. We believe commercial work should look unforgettable on a 4K screen and perform effortlessly inside a 9:16 mobile feed.
+            </p>
+          </section>
+
+          <!-- 4-Step Process -->
+          <section class="space-y-8">
+            <h2 class="font-editorial text-3xl font-bold text-white">Our 4-Step Creative Process</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${steps.map(s => `
+                <div class="p-6 rounded-3xl bg-surface border border-zinc-800 space-y-3">
+                  <span class="font-mono text-xs font-bold text-accent-500">STEP ${s.n}</span>
+                  <h3 class="font-display text-xl font-bold text-white">${s.t}</h3>
+                  <p class="text-sm text-zinc-400 leading-relaxed">${s.d}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Core Team -->
+          <section class="space-y-8">
+            <div class="max-w-xl">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500 mb-2">Core Team</p>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-white">Small Senior Crew. Zero Bloat.</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${team.map(m => `
+                <div class="p-6 rounded-3xl bg-surface border border-zinc-800 space-y-4">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${m.grad} flex items-center justify-center font-editorial font-extrabold text-xl text-white shadow-lg">
+                    ${m.initials}
+                  </div>
+                  <div>
+                    <h3 class="font-display text-lg font-bold text-white">${m.name}</h3>
+                    <p class="text-xs font-semibold text-accent-400">${m.role}</p>
+                  </div>
+                  <p class="text-xs text-zinc-400 leading-relaxed">${m.bio}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <div class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <!-- Studio Info -->
+            <div class="lg:col-span-5 space-y-8">
+              <div class="space-y-4">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent-500">Contact &amp; Quotes</p>
+                <h1 class="font-editorial text-4xl sm:text-5xl font-extrabold text-white tracking-tight">Let’s Build Your Next Launch.</h1>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Share your product, target timeline, and channels. Our producer replies within 24 business hours with a tailored treatment direction and quote.
+                </p>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                <div class="p-5 rounded-2xl bg-surface border border-zinc-800 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Singapore Studio</p>
+                  <p class="text-white font-medium">78 Yong Siak Street, #02-14, Tiong Bahru, Singapore 163078</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-zinc-800 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Direct Email</p>
+                    <p class="text-white font-medium">hello@vectrastudio.sample</p>
+                  </div>
+                  <button type="button" onclick="copyEmail('hello@vectrastudio.sample')" class="px-4 py-2 rounded-full bg-zinc-900 border border-zinc-700 hover:border-accent-500 text-xs font-semibold text-white transition">
+                    Copy
+                  </button>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-zinc-800 space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Operating Hours</p>
+                  <p class="text-white font-medium">Monday – Friday &bull; 9:30 AM – 6:30 PM SGT</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Quote Form -->
+            <div class="lg:col-span-7">
+              <div id="contactFormCard" class="p-6 sm:p-10 rounded-3xl bg-surface border border-zinc-800 shadow-xl">
+                <form id="contactForm" class="space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label class="block text-xs font-medium text-zinc-400 mb-1.5">Full Name *</label>
+                      <input type="text" required placeholder="Alex Tan" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accent-500" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-medium text-zinc-400 mb-1.5">Work Email *</label>
+                      <input type="email" required placeholder="alex@brand.sg" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accent-500" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label class="block text-xs font-medium text-zinc-400 mb-1.5">Company / Brand</label>
+                      <input type="text" placeholder="Kova Coffee Pte. Ltd." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accent-500" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-medium text-zinc-400 mb-1.5">Service Interest</label>
+                      <select class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white focus:outline-none focus:border-accent-500">
+                        <option>Campaign Strategy &amp; Film</option>
+                        <option>Paid Social Creative Sprint</option>
+                        <option>Product Shoot &amp; Stills</option>
+                        <option>Brand Identity &amp; Launch</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Estimated Budget Range</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white focus:outline-none focus:border-accent-500">
+                      <option>S$3,500 – S$6,000</option>
+                      <option>S$6,000 – S$12,000</option>
+                      <option>S$12,000 – S$25,000+</option>
+                      <option>Monthly Retainer</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-medium text-zinc-400 mb-1.5">Project Brief *</label>
+                    <textarea rows="4" required placeholder="Tell us about your launch date, goals, and platforms..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accent-500 resize-none"></textarea>
+                  </div>
+
+                  <button type="submit" class="w-full py-4 rounded-full bg-accent-500 hover:bg-accent-600 text-obsidian font-display font-bold text-sm transition shadow-lg shadow-accent-500/20">
+                    Submit Project Inquiry (Demo)
+                  </button>
+                </form>
+
+                <!-- Confirmation State -->
+                <div id="contactSuccess" class="hidden text-center py-12 space-y-4">
+                  <div class="w-16 h-16 mx-auto rounded-full bg-accent-500/15 border border-accent-500/30 flex items-center justify-center text-accent-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                  <h3 class="font-editorial text-2xl font-bold text-white">Brief Received!</h3>
+                  <p class="text-sm text-zinc-400 max-w-md mx-auto">This is a demo confirmation state. In a live client site, this form would deliver directly to their CRM or email inbox.</p>
+                  <button type="button" onclick="resetContactForm()" class="px-6 py-2.5 rounded-full bg-zinc-900 border border-zinc-700 hover:border-accent-500 text-white text-xs font-semibold transition">
+                    Send Another Brief
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 5. PAGE-SPECIFIC EVENT BINDINGS & HELPERS
+    // ------------------------------------------------------------------
+    function bindPageEvents(page) {
+      if (page === 'work') {
+        document.querySelectorAll('.work-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.filter;
+            appRoot.innerHTML = renderWork();
+            bindPageEvents('work');
+          });
+        });
+      }
+      if (page === 'services') {
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            btn.closest('.faq-item').classList.toggle('open');
+          });
+        });
+      }
+      if (page === 'contact') {
+        const form = document.getElementById('contactForm');
+        const success = document.getElementById('contactSuccess');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            success.classList.remove('hidden');
+            showToast('Inquiry submitted (demo)');
+          });
+        }
+      }
+    }
+
+    function resetContactForm() {
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('contactSuccess');
+      if (form && success) {
+        form.reset();
+        success.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+    }
+
+    function openReelModal() {
+      const modal = document.getElementById('reelModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeReelModal() {
+      const modal = document.getElementById('reelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function copyEmail(email) {
+      const el = document.createElement('textarea');
+      el.value = email;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast('Copied: ' + email);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Modal backdrop & ESC close
+    document.getElementById('reelModal').addEventListener('click', (e) => {
+      if (e.target.id === 'reelModal') closeReelModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReelModal();
+    });
+
+    // Router Listeners
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+  </script>
+</body>
+</html>

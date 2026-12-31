@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Lim — Digital Marketing &amp; Growth Executive (Sample Concept)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #18181b;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+    }
+    .case-card:hover .case-img {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-lg bg-zinc-900 text-white font-display font-bold text-sm flex items-center justify-center group-hover:bg-brand-600 transition">DL</span>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-zinc-900 text-sm sm:text-base">Daniel Lim</span>
+          <span class="hidden sm:block text-[11px] font-medium text-zinc-500">Sample Concept • Job Application</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+        <a href="#work" class="hover:text-brand-700 transition">Work</a>
+        <a href="#experience" class="hover:text-brand-700 transition">Experience</a>
+        <a href="#skills" class="hover:text-brand-700 transition">Skills</a>
+        <a href="#contact" class="hover:text-brand-700 transition">Contact</a>
+        <button type="button" onclick="openCvModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 text-white hover:bg-brand-600 transition text-xs font-semibold shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Download CV
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-zinc-600 hover:bg-zinc-100 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-zinc-700 shadow-lg">
+      <a href="#work" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Work</a>
+      <a href="#experience" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Experience</a>
+      <a href="#skills" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Skills</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Contact</a>
+      <button type="button" onclick="openCvModal(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full py-2.5 px-3 rounded-lg bg-zinc-900 text-white text-center font-semibold mt-2">
+        Download CV
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-20 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700 text-xs font-semibold">
+              Sample Concept • Job Application
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+              Open to full-time roles • Singapore
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 leading-[1.08]">
+            Turning ad spend and content into <span class="text-brand-600">measurable growth.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+            I’m Daniel Lim, a Digital Marketing &amp; Growth Executive with 4+ years of experience scaling consumer and B2B brands in Singapore through performance media, SEO, and full-funnel content.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#work" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold shadow-sm hover:bg-brand-700 transition">
+              View Case Studies
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button type="button" onclick="openCvModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-zinc-300 text-zinc-800 text-sm font-semibold hover:border-zinc-400 hover:bg-zinc-50 transition">
+              Download CV
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtle Editorial Portrait Card -->
+        <div class="lg:col-span-4 hidden lg:block">
+          <div class="rounded-3xl bg-white border border-zinc-200 p-3 shadow-sm">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100">
+              <img
+                src="https://placehold.co/500x625/ecfdf5/047857?text=Daniel+Lim%0AMarketing+%26+Growth"
+                onerror="this.src='https://placehold.co/500x625/f4f4f5/27272a?text=Daniel+Lim'"
+                alt="Daniel Lim Portrait Placeholder"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Metrics Strip -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900">3.8x</p>
+          <p class="text-xs sm:text-sm font-medium text-zinc-500 mt-1">Avg. Blended ROAS</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-brand-600">+140%</p>
+          <p class="text-xs sm:text-sm font-medium text-zinc-500 mt-1">Organic Reach Growth</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900">$420K+</p>
+          <p class="text-xs sm:text-sm font-medium text-zinc-500 mt-1">Ad Spend Managed</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm">
+          <p class="font-display text-3xl sm:text-4xl font-extrabold text-zinc-900">18</p>
+          <p class="text-xs sm:text-sm font-medium text-zinc-500 mt-1">Campaigns Launched</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="work" class="bg-white border-y border-zinc-200/80 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Selected Case Studies</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">Work That Moved the Needle</h2>
+            <p class="text-sm sm:text-base text-zinc-600 mt-2 max-w-xl">
+              Click any campaign below to view the <strong>Challenge &rarr; What I Did &rarr; Measurable Result</strong>.
+            </p>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="caseFilters">
+            <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white transition">All</button>
+            <button data-filter="Paid Social" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition">Paid Social</button>
+            <button data-filter="Content" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition">Content</button>
+            <button data-filter="SEO" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition">SEO</button>
+          </div>
+        </div>
+
+        <div id="casesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Cards populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Skills Section -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Experience Timeline -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Career History</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-zinc-900">Experience</h2>
+          </div>
+
+          <div class="relative border-l-2 border-zinc-200 ml-3 space-y-8">
+            <!-- Role 1 -->
+            <div class="relative pl-7">
+              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-[#fafaf9]"></span>
+              <div class="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-zinc-900">Digital Marketing Executive</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">2024 – Present</span>
+                </div>
+                <p class="text-sm font-medium text-zinc-500">KopiLab Roasters Pte. Ltd. &bull; Singapore</p>
+                <ul class="space-y-2 text-sm text-zinc-600 list-disc list-inside leading-relaxed">
+                  <li>Managed $22K/month across Meta, TikTok, and Google Search ads, lifting blended ROAS from 2.4x to 4.1x.</li>
+                  <li>Launched a subscription retention email flow in Klaviyo that generated 26% of recurring e-commerce revenue.</li>
+                  <li>Directed monthly short-form creative testing sprints with two in-house video editors.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="relative pl-7">
+              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-zinc-400 ring-4 ring-[#fafaf9]"></span>
+              <div class="p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-zinc-900">Marketing &amp; Content Associate</h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-600">2022 – 2024</span>
+                </div>
+                <p class="text-sm font-medium text-zinc-500">Northbridge Wellness Group &bull; Singapore</p>
+                <ul class="space-y-2 text-sm text-zinc-600 list-disc list-inside leading-relaxed">
+                  <li>Grew organic blog traffic by 140% in 10 months through keyword clustering and technical SEO fixes.</li>
+                  <li>Coordinated 6 product launch campaigns combining micro-influencer seeding with paid retargeting.</li>
+                  <li>Built automated Looker Studio weekly dashboards reducing manual client reporting time by 6 hours/week.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills Summary -->
+        <div id="skills" class="lg:col-span-5 space-y-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Core Capabilities</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-zinc-900">Skills &amp; Tools</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-zinc-900">Paid Media &amp; Growth</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Meta Ads Manager</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Google Ads (Search/PMax)</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">TikTok Ads</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">CRO &amp; A/B Testing</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-zinc-900">Analytics &amp; SEO</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">GA4 &amp; GTM</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Looker Studio</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Ahrefs / SEMrush</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Google Search Console</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-zinc-200/80 shadow-sm space-y-3">
+              <h3 class="text-sm font-bold text-zinc-900">Creative &amp; Retention Tools</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Klaviyo / Mailchimp</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Shopify</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">Figma Basics</span>
+                <span class="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-700 text-xs font-medium">CapCut / Copywriting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Inquiry / Contact Bar -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="rounded-3xl bg-zinc-900 text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-lg">
+        <div class="space-y-3 max-w-xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-semibold">
+            Available for interviews in Singapore
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Let’s talk about your growth goals.</h2>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            Looking for a full-time Digital Marketing or Growth Executive role starting immediately. Reach out via email, LinkedIn, or WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+          <button type="button" id="copyEmailBtn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copyEmailText">Copy Email</span>
+          </button>
+
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+            LinkedIn
+          </a>
+
+          <a href="https://wa.me/6591234567" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 text-sm font-semibold transition">
+            WhatsApp / +65 9123 4567
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>&copy; 2026 Daniel Lim. <strong class="text-zinc-700">Sample Concept • Job Application</strong> template for demonstration.</p>
+      <p>Email: daniel.lim.sample@example.com &bull; Singapore</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Detail Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-zinc-950/60 modal-backdrop">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-zinc-200 shadow-2xl p-6 sm:p-8 space-y-6">
+      <button type="button" onclick="closeCaseModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-2 pr-8">
+        <span id="modalCaseCategory" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 text-brand-700"></span>
+        <h3 id="modalCaseTitle" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900"></h3>
+        <p id="modalCaseMeta" class="text-xs font-medium text-zinc-500"></p>
+      </div>
+
+      <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200">
+        <img id="modalCaseImg" src="" alt="Case Study Preview" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">1. Challenge</p>
+          <p id="modalCaseChallenge" class="text-xs sm:text-sm text-zinc-700 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-brand-600">2. What I Did</p>
+          <p id="modalCaseAction" class="text-xs sm:text-sm text-zinc-700 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-brand-50/70 border border-brand-100 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-brand-700">3. Measurable Result</p>
+          <p id="modalCaseResult" class="text-xs sm:text-sm font-medium text-zinc-900 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeCaseModal()" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-brand-600 transition">
+          Close Case Study
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download CV Preview Modal -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-zinc-950/60 modal-backdrop">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white border border-zinc-200 shadow-2xl p-6 sm:p-8 space-y-5">
+      <button type="button" onclick="closeCvModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-1 pr-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">CV Summary Preview</span>
+        <h3 class="font-display text-2xl font-bold text-zinc-900">Daniel Lim — Resume (2026)</h3>
+        <p class="text-xs text-zinc-500">PDF Preview Placeholder &bull; 1-Page ATS-Friendly Format</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 space-y-2 text-xs sm:text-sm text-zinc-700">
+        <p><strong>Role Focus:</strong> Digital Marketing, Paid Acquisition &amp; Growth</p>
+        <p><strong>Experience:</strong> 4+ years (KopiLab Roasters, Northbridge Wellness)</p>
+        <p><strong>Education:</strong> B.A. Communications &amp; New Media, NUS (Sample)</p>
+        <p><strong>Key Proof:</strong> 3.8x Avg. ROAS &bull; $420K+ Ad Spend &bull; +140% Organic Reach</p>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-3 pt-2">
+        <button type="button" onclick="closeCvModal()" class="px-4 py-2.5 rounded-xl bg-zinc-100 text-zinc-700 text-sm font-semibold hover:bg-zinc-200 transition">Close</button>
+        <button type="button" onclick="simulateDownload()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
+          Download PDF (Demo)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-5 py-3 rounded-full bg-zinc-900 text-white text-xs sm:text-sm font-medium shadow-xl">
+    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    const caseStudies = [
+      {
+        id: 'kopilab-meta',
+        title: 'Scaling Coffee Subscription Sales via Meta & TikTok',
+        category: 'Paid Social',
+        meta: 'KopiLab Roasters • Q1–Q2 2026 • $65K Ad Spend',
+        metric: '4.1x ROAS',
+        summary: 'Rebuilt full-funnel paid social creative testing to lower customer acquisition costs on recurring bean subscriptions.',
+        image: 'https://placehold.co/800x500/ecfdf5/047857?text=Paid+Social+Funnel+%E2%80%A2+4.1x+ROAS',
+        challenge: 'Customer acquisition cost climbed 35% as static discount ads fatigued quickly among Singapore coffee buyers.',
+        action: 'Segmented audiences by brew method, launched 12 creator-led hook variations per month, and paired retargeting with a starter-pack offer.',
+        result: 'Lifted blended ROAS from 2.4x to 4.1x while reducing cost per new subscriber by 28% within 90 days.'
+      },
+      {
+        id: 'northbridge-seo',
+        title: 'Organic Search Engine & Topic Cluster Overhaul',
+        category: 'SEO',
+        meta: 'Northbridge Wellness • 10-Month Sprint',
+        metric: '+140% Organic Reach',
+        summary: 'Restructured high-intent blog hubs and fixed core technical SEO bottlenecks to capture non-branded search traffic.',
+        image: 'https://placehold.co/800x500/f4f4f5/18181b?text=SEO+Topic+Clusters+%E2%80%A2+%2B140%25+Reach',
+        challenge: 'Over 80% of website traffic relied on paid search and brand terms, leaving acquisition expensive year-round.',
+        action: 'Built 24 comparison and guide articles targeting mid-funnel keywords, cleaned up internal linking, and resolved mobile speed issues.',
+        result: 'Organic sessions grew 140% YoY, generating 310+ qualified monthly consultation leads at zero ad cost.'
+      },
+      {
+        id: 'launch-content-sprint',
+        title: 'Short-Form Launch Engine for Cold Brew Series',
+        category: 'Content',
+        meta: 'KopiLab Roasters • 6-Week Launch',
+        metric: '1.2M Views',
+        summary: 'A repeatable Reels and TikTok content calendar turning behind-the-scenes roasting into launch-day demand.',
+        image: 'https://placehold.co/800x500/d1fae5/065f46?text=Content+Sprint+%E2%80%A2+1.2M+Organic+Views',
+        challenge: 'New seasonal SKU launches were generating modest day-one sales and low engagement on organic channels.',
+        action: 'Produced a 14-video countdown series mixing ASMR brew shots, taste tests, and founder Q&As, then boosted top performers.',
+        result: 'Drove 1.2M organic views and sold out the initial 2,500-bottle batch within 11 days.'
+      },
+      {
+        id: 'retargeting-klaviyo',
+        title: 'Paid Retargeting + Klaviyo Cart Recovery Sync',
+        category: 'Paid Social',
+        meta: 'KopiLab Roasters • Ongoing Automation',
+        metric: '+26% Repeat Rev.',
+        summary: 'Aligned Meta dynamic product ads with email/SMS recovery flows for higher checkout completion.',
+        image: 'https://placehold.co/800x500/e4e4e7/047857?text=Retention+%26+Retargeting+%E2%80%A2+%2B26%25',
+        challenge: 'High add-to-cart drop-off rates on mobile checkout were eroding paid media profitability.',
+        action: 'Synced 7-day cart abandoners between Klaviyo and Meta Ads with tailored social proof and free-shipping thresholds.',
+        result: 'Recovered 19% of abandoned carts and lifted recurring subscription revenue share by 26%.'
+      }
+    ];
+
+    const casesGrid = document.getElementById('casesGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderCases(filter = 'all') {
+      const list = filter === 'all' ? caseStudies : caseStudies.filter(c => c.category === filter);
+      casesGrid.innerHTML = list.map(c => `
+        <article
+          onclick="openCaseModal('${c.id}')"
+          class="case-card group cursor-pointer rounded-2xl bg-[#fafaf9] border border-zinc-200/80 overflow-hidden shadow-sm hover:shadow-md hover:border-brand-200 transition flex flex-col"
+        >
+          <div class="aspect-[16/10] overflow-hidden bg-zinc-100 relative">
+            <img
+              src="${c.image}"
+              onerror="this.src='https://placehold.co/800x500/f4f4f5/27272a?text=Case+Study'"
+              alt="${c.title}"
+              class="case-img w-full h-full object-cover transition duration-500"
+            />
+            <span class="absolute top-3 left-3 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/95 text-zinc-800 shadow-sm">${c.category}</span>
+            <span class="absolute bottom-3 right-3 text-xs font-bold px-3 py-1 rounded-full bg-zinc-900/90 text-brand-100 shadow-sm">${c.metric}</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+            <div class="space-y-1.5">
+              <p class="text-xs font-medium text-zinc-500">${c.meta}</p>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-brand-700 transition">${c.title}</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed">${c.summary}</p>
+            </div>
+            <span class="text-xs font-semibold text-brand-700">Read Case Study &rarr;</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-zinc-900', 'text-white');
+          b.classList.add('bg-zinc-100', 'text-zinc-600');
+        });
+        btn.classList.remove('bg-zinc-100', 'text-zinc-600');
+        btn.classList.add('bg-zinc-900', 'text-white');
+        renderCases(btn.dataset.filter);
+      });
+    });
+
+    function openCaseModal(id) {
+      const c = caseStudies.find(item => item.id === id);
+      if (!c) return;
+      document.getElementById('modalCaseCategory').textContent = c.category;
+      document.getElementById('modalCaseTitle').textContent = c.title;
+      document.getElementById('modalCaseMeta').textContent = c.meta;
+      document.getElementById('modalCaseImg').src = c.image;
+      document.getElementById('modalCaseChallenge').textContent = c.challenge;
+      document.getElementById('modalCaseAction').textContent = c.action;
+      document.getElementById('modalCaseResult').textContent = c.result;
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function simulateDownload() {
+      closeCvModal();
+      showToast('Demo CV summary prepared (sample placeholder)');
+    }
+
+    // Copy email using execCommand for iframe compatibility
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const email = 'daniel.lim.sample@example.com';
+      const el = document.createElement('textarea');
+      el.value = email;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      document.getElementById('copyEmailText').textContent = 'Copied!';
+      showToast('Email copied: ' + email);
+      setTimeout(() => {
+        document.getElementById('copyEmailText').textContent = 'Copy Email';
+      }, 2000);
+    });
+
+    // Backdrop click & ESC close
+    ['caseModal', 'cvModal'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCaseModal();
+        closeCvModal();
+      }
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Init
+    renderCases();
+  </script>
+</body>
+</html>

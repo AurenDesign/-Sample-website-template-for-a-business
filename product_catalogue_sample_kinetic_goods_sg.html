@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIC GOODS SG — Custom Merchandise &amp; Lifestyle Catalogue</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#fafaf9',
+            ink: '#1c1917',
+            terra: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#ea580c',
+              600: '#c2410c',
+              700: '#9a3412',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #fafaf9;
+      color: #1c1917;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+    }
+    .product-card:hover .product-visual {
+      transform: scale(1.04);
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 220px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terra-100 selection:text-terra-700">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Sample Badge -->
+      <div class="flex items-center gap-3">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-xl bg-ink text-white font-display font-extrabold text-sm flex items-center justify-center group-hover:bg-terra-600 transition shadow-sm">
+            KG
+          </span>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-ink text-sm sm:text-base tracking-tight">KINETIC GOODS <span class="text-terra-600">SG</span></span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-500">
+              <span class="w-1.5 h-1.5 rounded-full bg-terra-600"></span>
+              Sample Concept • Product Catalogue
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+        <a href="#catalogue" class="hover:text-terra-600 transition">Catalogue</a>
+        <a href="#custom-orders" class="hover:text-terra-600 transition">Custom Orders</a>
+        <a href="#faq" class="hover:text-terra-600 transition">FAQ</a>
+      </nav>
+
+      <!-- Actions: Inquiry Cart & Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openCartDrawer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink hover:bg-terra-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Inquiry Cart</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terra-600 text-white text-[11px] font-bold">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-stone-600 hover:bg-stone-200/70 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1.5 text-sm font-medium text-stone-700 shadow-lg">
+      <div class="pb-2 mb-2 border-b border-stone-100">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terra-50 text-terra-700 text-[11px] font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-terra-600"></span>
+          Sample Concept • Product Catalogue
+        </span>
+      </div>
+      <a href="#catalogue" class="block py-2 px-3 rounded-lg hover:bg-stone-50">Catalogue</a>
+      <a href="#custom-orders" class="block py-2 px-3 rounded-lg hover:bg-stone-50">Custom Orders</a>
+      <a href="#faq" class="block py-2 px-3 rounded-lg hover:bg-stone-50">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terra-50 border border-terra-100 text-terra-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-terra-600"></span>
+            Small-Batch Merch &amp; Corporate Gifting &bull; Singapore
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.08]">
+            Thoughtful goods,<br />
+            <span class="text-terra-600">printed for your brand.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
+            From heavyweight cotton tees and vinyl sticker packs to curated welcome gift boxes—we help student clubs, creators, and Singapore teams produce merch people actually keep.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalogue" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ink hover:bg-terra-600 text-white text-sm font-semibold shadow-sm transition">
+              Browse Catalogue
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#custom-orders" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-stone-300 hover:border-stone-400 text-ink text-sm font-semibold transition">
+              How Custom Orders Work
+            </a>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="pt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-stone-500">
+            <span class="inline-flex items-center gap-1.5"><span class="text-terra-600 font-bold">&#10003;</span> Low MOQ from 10 pcs</span>
+            <span class="inline-flex items-center gap-1.5"><span class="text-terra-600 font-bold">&#10003;</span> Free digital mockup</span>
+            <span class="inline-flex items-center gap-1.5"><span class="text-terra-600 font-bold">&#10003;</span> Islandwide SG delivery</span>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-white border border-stone-200/90 p-5 shadow-lg space-y-4">
+            <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-stone-100 via-terra-50 to-amber-100/70 flex items-center justify-center relative overflow-hidden p-8">
+              <svg class="w-48 h-48 text-ink/85" viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Tote bag & Tee editorial illustration -->
+                <path d="M40 55L62 35H138L160 55L142 75L132 65V145H68V65L58 75L40 55Z" fill="#fafaf9" stroke="#1c1917" stroke-width="2.5" />
+                <path d="M82 35C82 47 118 47 118 35" stroke="#c2410c" stroke-width="2.5" />
+                <rect x="84" y="82" width="32" height="32" rx="6" fill="#c2410c" fill-opacity="0.14" stroke="#c2410c" stroke-width="2" />
+                <circle cx="100" cy="98" r="6" fill="#c2410c" />
+                <circle cx="162" cy="128" r="18" fill="#1c1917" stroke="none" />
+                <text x="162" y="132" text-anchor="middle" fill="#fafaf9" font-size="9" font-weight="700" font-family="Inter, sans-serif">SG</text>
+              </svg>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 border border-stone-200 text-[11px] font-bold text-ink shadow-sm">
+                Lead Time: 5–10 Days
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <p class="font-display font-bold text-ink text-sm">2026 Studio Merch Collection</p>
+                <p class="text-xs text-stone-500">Apparel &bull; Stickers &bull; Accessories &bull; Gift Sets</p>
+              </div>
+              <a href="#catalogue" class="text-xs font-bold text-terra-600 hover:text-terra-700 transition">Explore &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Product Catalogue Section -->
+    <section id="catalogue" class="bg-white border-y border-stone-200/80 py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-terra-600 mb-2">Product Catalogue</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Browse Blank &amp; Custom Items</h2>
+            <p class="text-sm sm:text-base text-stone-600 mt-2 max-w-xl">
+              Prices shown in SGD per unit. Add items to your <strong>Inquiry Cart</strong> to request a custom quote and digital mockup.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="productFilters">
+            <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-ink text-white transition">All</button>
+            <button data-filter="Apparel" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Apparel</button>
+            <button data-filter="Stickers & Prints" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Stickers &amp; Prints</button>
+            <button data-filter="Accessories" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Accessories</button>
+            <button data-filter="Gift Sets" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Gift Sets</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom / Bulk Orders 3-Step Process -->
+    <section id="custom-orders" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-widest text-terra-600">Custom &amp; Bulk Orders</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">From Idea to Doorstep in 3 Steps</h2>
+        <p class="text-sm sm:text-base text-stone-600">No complicated forms or surprise tooling fees—just a clean, transparent print workflow.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="p-8 rounded-3xl bg-white border border-stone-200/90 shadow-sm space-y-4">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-terra-50 text-terra-600 font-display font-extrabold text-base border border-terra-100">01</span>
+          <h3 class="font-display text-xl font-bold text-ink">Pick Your Item</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Choose blanks from our catalogue and add estimated quantities to your Inquiry Cart. Mix and match sizes or colours effortlessly.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white border border-stone-200/90 shadow-sm space-y-4">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-terra-50 text-terra-600 font-display font-extrabold text-base border border-terra-100">02</span>
+          <h3 class="font-display text-xl font-bold text-ink">Send Artwork</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Share your logo or illustration (PNG, AI, PDF, or SVG). We send back a free digital placement mockup and final bulk quote within 24 hours.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-ink text-white shadow-md space-y-4">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-terra-600 text-white font-display font-extrabold text-base">03</span>
+          <h3 class="font-display text-xl font-bold">Print &amp; Deliver</h3>
+          <p class="text-sm text-stone-300 leading-relaxed">
+            Once approved, we print, inspect every piece in our Singapore workshop, and deliver islandwide via tracked courier in 5–10 business days.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="bg-white border-t border-stone-200/80 py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center space-y-2">
+          <p class="text-xs font-bold uppercase tracking-widest text-terra-600">FAQ</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">Ordering Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <div class="faq-item open rounded-2xl bg-cream border border-stone-200 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-display font-bold text-sm sm:text-base text-ink">Can I order below the MOQ for a sample?</span>
+              <span class="faq-icon text-terra-600 font-bold text-xl transition-transform">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-stone-600 leading-relaxed">Yes! You can request 1–2 blank or printed sample pieces before confirming a bulk run. Simply mention it inside your Inquiry Cart notes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-cream border border-stone-200 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-display font-bold text-sm sm:text-base text-ink">What artwork file formats do you accept?</span>
+              <span class="faq-icon text-terra-600 font-bold text-xl transition-transform">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-stone-600 leading-relaxed">Vector files (.AI, .PDF, .SVG) give the sharpest print results. High-resolution transparent PNGs (300 DPI) also work well for stickers and DTG apparel prints.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-cream border border-stone-200 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-display font-bold text-sm sm:text-base text-ink">Do you offer urgent event rush orders in Singapore?</span>
+              <span class="faq-icon text-terra-600 font-bold text-xl transition-transform">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-stone-600 leading-relaxed">Express 72-hour production is available on in-stock tees, totes, and die-cut stickers for a small rush fee, subject to workshop capacity.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-stone-400 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between gap-8">
+      <div class="space-y-2 max-w-md">
+        <p class="font-display font-extrabold text-lg text-white">KINETIC GOODS <span class="text-terra-500">SG</span></p>
+        <p class="text-sm leading-relaxed">Custom merchandise, small-batch apparel, and corporate gifting crafted for Singapore brands, creators, and schools.</p>
+        <p class="text-xs text-stone-500 pt-2">Note: This is a fictional <strong class="text-stone-300">Sample Concept • Product Catalogue</strong> template built for client demonstration.</p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Workshop &amp; Contact</p>
+        <p>15 Jalan Kilang Barat, #04-08, Singapore 159357</p>
+        <p>Email: <span class="text-stone-200">orders@kineticgoods.sample</span></p>
+        <p>Hours: Mon – Fri &bull; 10:00 AM – 6:30 PM SGT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/60 modal-backdrop">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-stone-200 shadow-2xl p-6 sm:p-8 space-y-6">
+      <button type="button" onclick="closeProductModal()" aria-label="Close product modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+        <div id="modalVisual" class="aspect-square rounded-2xl flex items-center justify-center p-6"></div>
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-terra-50 text-terra-700 text-[11px] font-bold"></span>
+            <h3 id="modalTitle" class="font-display text-2xl font-bold text-ink"></h3>
+            <p id="modalPrice" class="font-display text-xl font-extrabold text-terra-600"></p>
+          </div>
+          <p id="modalDesc" class="text-sm text-stone-600 leading-relaxed"></p>
+          <div class="p-3.5 rounded-xl bg-cream border border-stone-200 text-xs space-y-1 text-stone-600">
+            <p><strong>MOQ:</strong> <span id="modalMoq"></span></p>
+            <p><strong>Material / Spec:</strong> <span id="modalSpec"></span></p>
+            <p><strong>Print Method:</strong> <span id="modalPrint"></span></p>
+          </div>
+          <button type="button" id="modalAddBtn" class="w-full py-3 rounded-xl bg-ink hover:bg-terra-600 text-white text-sm font-semibold transition shadow-sm">
+            Add to Inquiry Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Inquiry Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-ink/50 modal-backdrop">
+    <div id="cartDrawer" class="drawer-panel translate-x-full ml-auto h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-ink">Inquiry Cart</h3>
+          <p class="text-xs text-stone-500">Review items and request a custom bulk quote.</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" aria-label="Close cart" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Subtotal & Inquiry Form Footer -->
+      <div class="border-t border-stone-200 p-6 bg-cream space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="font-medium text-stone-600">Estimated Subtotal</span>
+          <span id="cartSubtotal" class="font-display text-xl font-extrabold text-ink">SGD $0.00</span>
+        </div>
+
+        <form id="inquiryForm" class="space-y-3">
+          <input type="text" required placeholder="Your Name / Company *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-terra-600" />
+          <input type="email" required placeholder="Work / Contact Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-terra-600" />
+          <textarea rows="2" placeholder="Artwork notes, preferred colours, or deadline..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-xs sm:text-sm focus:outline-none focus:border-terra-600 resize-none"></textarea>
+          <button type="submit" id="submitInquiryBtn" class="w-full py-3.5 rounded-xl bg-terra-600 hover:bg-terra-700 text-white font-semibold text-sm shadow-sm transition">
+            Submit Order Inquiry (Demo)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-2xl">
+    <svg class="w-4 h-4 text-terra-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMsg">Added to Inquiry Cart</span>
+  </div>
+
+  <script>
+    // Catalogue Data (6 Realistic SG Merch Items with Inline SVG Visuals)
+    const products = [
+      {
+        id: 'heavyweight-tee',
+        title: 'Boxy 260gsm Cotton Tee',
+        category: 'Apparel',
+        price: 24,
+        moq: 10,
+        moqLabel: 'MOQ 10 pcs',
+        spec: '100% combed cotton, drop-shoulder cut (XS–2XL)',
+        print: 'DTG or Silkscreen (Front / Back)',
+        bg: 'from-stone-200 via-stone-100 to-terra-50',
+        desc: 'Our bestselling heavyweight tee with a structured neckline that keeps its shape wash after wash.',
+        svg: `<svg class="w-28 h-28 text-ink" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34L42 20H78L98 34L86 50L78 44V98H42V44L34 50L22 34Z" fill="#ffffff"/><path d="M48 20C48 28 72 28 72 20" stroke="#c2410c"/><rect x="52" y="54" width="16" height="16" rx="3" fill="#c2410c" fill-opacity="0.2" stroke="#c2410c"/></svg>`
+      },
+      {
+        id: 'vinyl-stickers',
+        title: 'Die-Cut Vinyl Sticker Pack',
+        category: 'Stickers & Prints',
+        price: 8,
+        moq: 25,
+        moqLabel: 'MOQ 25 packs',
+        spec: 'Waterproof matte PVC, UV-resistant lamination',
+        print: 'Full-colour eco-solvent kiss/die-cut',
+        bg: 'from-amber-100 via-terra-50 to-stone-100',
+        desc: 'Scratch-proof matte stickers built for laptops, water bottles, and outdoor gear. 5 designs per pack.',
+        svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none"><circle cx="48" cy="52" r="24" fill="#c2410c"/><circle cx="74" cy="68" r="22" fill="#1c1917" stroke="#ffffff" stroke-width="3"/><rect x="34" y="68" width="38" height="22" rx="11" fill="#ffffff" stroke="#1c1917" stroke-width="2.5"/><circle cx="48" cy="52" r="8" fill="#fafaf9"/></svg>`
+      },
+      {
+        id: 'canvas-tote',
+        title: '12oz Studio Canvas Tote',
+        category: 'Accessories',
+        price: 16,
+        moq: 15,
+        moqLabel: 'MOQ 15 pcs',
+        spec: 'Unbleached 12oz cotton canvas with inner zip pocket',
+        print: '1–4 Colour Silkscreen or Heat Transfer',
+        bg: 'from-orange-50 via-stone-100 to-stone-200',
+        desc: 'A sturdy everyday carry tote that fits a 16-inch laptop with reinforced cross-stitched straps.',
+        svg: `<svg class="w-28 h-28 text-ink" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M44 42V30C44 20 76 20 76 30V42" stroke="#c2410c" stroke-width="3"/><path d="M28 42H92L86 98H34L28 42Z" fill="#fff7ed"/><line x1="40" y1="68" x2="80" y2="68" stroke="#1c1917" stroke-dasharray="4 4"/></svg>`
+      },
+      {
+        id: 'welcome-box',
+        title: 'Team Onboarding Gift Set',
+        category: 'Gift Sets',
+        price: 58,
+        moq: 10,
+        moqLabel: 'MOQ 10 sets',
+        spec: 'Kraft magnetic box, insulated bottle, notebook & pen',
+        print: 'Custom foil sleeve + engraved bottle',
+        bg: 'from-stone-200 via-amber-50 to-orange-100',
+        desc: 'Ready-to-gift corporate welcome kit packed neatly in Singapore with custom brand sleeve.',
+        svg: `<svg class="w-28 h-28 text-ink" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="24" y="42" width="72" height="54" rx="8" fill="#ffffff"/><rect x="20" y="30" width="80" height="16" rx="4" fill="#c2410c"/><line x1="60" y1="30" x2="60" y2="96" stroke="#1c1917" stroke-width="2.5"/><path d="M60 30C52 18 42 22 48 30M60 30C68 18 78 22 72 30" stroke="#c2410c" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: 'embroidered-cap',
+        title: '6-Panel Washed Dad Cap',
+        category: 'Apparel',
+        price: 22,
+        moq: 20,
+        moqLabel: 'MOQ 20 pcs',
+        spec: 'Brushed cotton twill, antique brass buckle strap',
+        print: '3D Puff or Flat Front Embroidery',
+        bg: 'from-stone-100 via-stone-200 to-amber-50',
+        desc: 'Unstructured low-profile cap with crisp front embroidery for clubs, cafes, and pop-up events.',
+        svg: `<svg class="w-28 h-28 text-ink" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 70C26 44 46 32 64 32C82 32 94 48 94 70H26Z" fill="#ffffff"/><path d="M22 70H102C102 78 88 82 64 80H22V70Z" fill="#1c1917"/><circle cx="62" cy="54" r="7" fill="#c2410c" stroke="none"/></svg>`
+      },
+      {
+        id: 'risograph-prints',
+        title: 'A4 Art Print & Postcard Set',
+        category: 'Stickers & Prints',
+        price: 12,
+        moq: 20,
+        moqLabel: 'MOQ 20 sets',
+        spec: '300gsm textured Munken paper stock',
+        print: 'Soy-ink risograph / archival pigment',
+        bg: 'from-terra-50 via-stone-100 to-amber-100',
+        desc: 'Vibrant gallery-grade prints ideal for creator drops, exhibition merch tables, and thank-you cards.',
+        svg: `<svg class="w-28 h-28 text-ink" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="30" y="22" width="54" height="72" rx="4" fill="#ffffff" transform="rotate(-6 57 58)"/><rect x="38" y="26" width="54" height="72" rx="4" fill="#fff7ed"/><circle cx="65" cy="56" r="14" fill="#c2410c" stroke="none"/><line x1="48" y1="82" x2="82" y2="82" stroke="#1c1917" stroke-width="2"/></svg>`
+      }
+    ];
+
+    // State: Inquiry Cart
+    let cart = [];
+
+    const grid = document.getElementById('productGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProducts(filter = 'all') {
+      const items = filter === 'all' ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = items.map(p => `
+        <article class="product-card rounded-3xl bg-cream border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-md hover:border-terra-200 transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-gradient-to-br ${p.bg} flex items-center justify-center p-6 overflow-hidden cursor-pointer" onclick="openProductModal('${p.id}')">
+            <div class="product-visual transition duration-500 flex items-center justify-center">
+              ${p.svg}
+            </div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-ink text-[11px] font-semibold shadow-sm">
+              ${p.category}
+            </span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-ink/90 text-white text-[11px] font-bold">
+              ${p.moqLabel}
+            </span>
+          </div>
+
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-ink leading-snug">${p.title}</h3>
+                <span class="font-display text-base font-extrabold text-terra-600 whitespace-nowrap">$${p.price}</span>
+              </div>
+              <p class="text-xs text-stone-500">${p.spec}</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-stone-200/70">
+              <button type="button" onclick="openProductModal('${p.id}')" class="py-2.5 rounded-xl bg-white border border-stone-300 hover:border-ink text-ink text-xs font-semibold transition">
+                View Details
+              </button>
+              <button type="button" onclick="addToCart('${p.id}')" class="py-2.5 rounded-xl bg-ink hover:bg-terra-600 text-white text-xs font-semibold transition">
+                Add to Inquiry
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter tabs
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-100 text-stone-600 hover:bg-stone-200 transition';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-ink text-white transition';
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    // Product Detail Modal
+    const productModal = document.getElementById('productModal');
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalPrice').textContent = `SGD $${p.price.toFixed(2)} / unit`;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalMoq').textContent = `${p.moq} units`;
+      document.getElementById('modalSpec').textContent = p.spec;
+      document.getElementById('modalPrint').textContent = p.print;
+      const visual = document.getElementById('modalVisual');
+      visual.className = `aspect-square rounded-2xl flex items-center justify-center p-6 bg-gradient-to-br ${p.bg}`;
+      visual.innerHTML = p.svg;
+
+      const addBtn = document.getElementById('modalAddBtn');
+      addBtn.onclick = () => {
+        addToCart(p.id);
+        closeProductModal();
+      };
+
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Cart Drawer Logic
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartDrawer = document.getElementById('cartDrawer');
+
+    function openCartDrawer() {
+      cartOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartDrawer.classList.remove('translate-x-full');
+      });
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCartDrawer() {
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartOverlay.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 280);
+    }
+
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += p.moq;
+      } else {
+        cart.push({ id: p.id, title: p.title, price: p.price, qty: p.moq, step: 5, bg: p.bg, svg: p.svg });
+      }
+      updateCartUI();
+      showToast(`Added ${p.title} (x${p.moq}) to Inquiry Cart`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+      badge.textContent = cart.length;
+      subtotalEl.textContent = `SGD $${subtotal.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3 text-stone-400">
+            <svg class="w-12 h-12 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <p class="font-display font-bold text-stone-600">Your inquiry cart is empty</p>
+            <p class="text-xs max-w-xs">Click “Add to Inquiry” on any product to build a custom quote request.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 flex items-center gap-3.5">
+          <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${item.bg} flex items-center justify-center p-2 shrink-0 overflow-hidden">
+            <div class="scale-50">${item.svg}</div>
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <p class="font-display font-bold text-sm text-ink truncate">${item.title}</p>
+            <p class="text-xs text-stone-500">SGD $${item.price.toFixed(2)} / unit</p>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="updateQty('${item.id}', -5)" class="w-6 h-6 rounded-md bg-white border border-stone-300 text-xs font-bold hover:border-ink">-</button>
+              <span class="text-xs font-bold text-ink min-w-[36px] text-center">${item.qty} pcs</span>
+              <button type="button" onclick="updateQty('${item.id}', 5)" class="w-6 h-6 rounded-md bg-white border border-stone-300 text-xs font-bold hover:border-ink">+</button>
+            </div>
+          </div>
+          <button type="button" onclick="removeFromCart('${item.id}')" aria-label="Remove item" class="p-1.5 rounded-lg text-stone-400 hover:text-terra-600 hover:bg-terra-50 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Form Submit
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Please add at least one item to your cart first.');
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      closeCartDrawer();
+      showToast('Order inquiry submitted! We will reply within 24h (demo).');
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Backdrop & Escape listeners
+    productModal.addEventListener('click', (e) => {
+      if (e.target === productModal) closeProductModal();
+    });
+    cartOverlay.addEventListener('click', (e) => {
+      if (e.target === cartOverlay) closeCartDrawer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCartDrawer();
+      }
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.faq-item').classList.toggle('open');
+      });
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Init
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>

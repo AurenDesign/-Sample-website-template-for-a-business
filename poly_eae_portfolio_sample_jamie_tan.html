@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamie Tan — Poly EAE Portfolio (Sample Concept)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle custom scrollbar and modal transitions */
+    body {
+      background-color: #fafafa;
+      color: #18181b;
+    }
+    .project-card:hover .project-img {
+      transform: scale(1.04);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent-100 selection:text-accent-700">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-accent-600 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-accent-700 transition">JT</span>
+        <div class="leading-tight">
+          <span class="block font-semibold text-zinc-900 text-sm sm:text-base">Jamie Tan</span>
+          <span class="hidden sm:block text-[11px] font-medium text-zinc-500">Sample Concept • Poly EAE</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600">
+        <a href="#about" class="hover:text-accent-600 transition">About</a>
+        <a href="#projects" class="hover:text-accent-600 transition">Projects</a>
+        <a href="#achievements" class="hover:text-accent-600 transition">Certificates &amp; CCA</a>
+        <a href="#testimonials" class="hover:text-accent-600 transition">Testimonials</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-zinc-900 text-white hover:bg-accent-600 transition text-xs font-semibold">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-zinc-600 hover:bg-zinc-100 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-zinc-700 shadow-lg">
+      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">About</a>
+      <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Projects</a>
+      <a href="#achievements" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Certificates &amp; CCA</a>
+      <a href="#testimonials" class="block py-2 px-3 rounded-lg hover:bg-zinc-50">Testimonials</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg bg-zinc-900 text-white text-center mt-2">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / About Section -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-50 border border-accent-100 text-accent-700 text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+            Sample Concept • Poly EAE
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 leading-[1.1]">
+            Hi, I’m Jamie Tan.<br />
+            <span class="text-accent-600">Designing stories</span> that connect.
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-600 font-medium">
+            Secondary 4 Student &bull; Applying for <span class="text-zinc-900 font-semibold">Diploma in Visual Communication</span>
+          </p>
+
+          <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-accent-600">Why This Course</p>
+            <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+              From designing event posters for my school’s Media Club to directing short awareness reels, I’ve seen how thoughtful visuals turn complex ideas into messages people actually care about. I am applying for the Diploma in Visual Communication to sharpen my craft in branding, typography, and digital storytelling under industry mentors.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-600 text-white text-sm font-semibold shadow-sm hover:bg-accent-700 hover:shadow transition">
+              Explore Selected Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#achievements" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-zinc-300 text-zinc-800 text-sm font-semibold hover:border-zinc-400 hover:bg-zinc-50 transition">
+              View Certificates &amp; CCA
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden bg-white border border-zinc-200 shadow-lg p-3">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100 relative">
+              <img
+                src="https://placehold.co/600x750/e0e7ff/3730a3?text=Jamie+Tan%0AStudent+Portrait"
+                onerror="this.src='https://placehold.co/600x750/e0e7ff/3730a3?text=Portrait'"
+                alt="Jamie Tan Student Portrait Placeholder"
+                class="w-full h-full object-cover"
+              />
+              <!-- Floating Assessor Quick-Glance Card -->
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-sm border border-zinc-200/80 shadow-md grid grid-cols-3 divide-x divide-zinc-200 text-center">
+                <div>
+                  <span class="block text-lg font-bold text-zinc-900">4</span>
+                  <span class="block text-[11px] font-medium text-zinc-500">Projects</span>
+                </div>
+                <div>
+                  <span class="block text-lg font-bold text-zinc-900">3+</span>
+                  <span class="block text-[11px] font-medium text-zinc-500">Awards</span>
+                </div>
+                <div>
+                  <span class="block text-lg font-bold text-zinc-900">Sec 4</span>
+                  <span class="block text-[11px] font-medium text-zinc-500">EAE 2027</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase Section -->
+    <section id="projects" class="bg-white border-y border-zinc-200/80 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-accent-600 mb-2">Portfolio Evidence</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">Selected Student Projects</h2>
+            <p class="text-zinc-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Tap any project card to view the full breakdown: <strong>Problem &rarr; Process &rarr; Outcome</strong>.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-2" id="projectFilters">
+            <button data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white transition">All</button>
+            <button data-filter="Brand Design" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition">Brand Design</button>
+            <button data-filter="Photography" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition">Photography</button>
+            <button data-filter="Short Film" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 transition">Short Film</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="projectsGrid">
+          <!-- Populated dynamically via JS for clean modal integration -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates & CCA Achievements Section -->
+    <section id="achievements" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="max-w-2xl mb-10 sm:mb-12">
+        <p class="text-xs font-bold uppercase tracking-wider text-accent-600 mb-2">Co-Curricular &amp; Recognition</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">Certificates &amp; CCA Achievements</h2>
+        <p class="text-zinc-600 text-sm sm:text-base mt-2">
+          A timeline of leadership roles, competitions, and community initiatives supporting my design journey.
+        </p>
+      </div>
+
+      <div class="relative border-l-2 border-zinc-200 ml-3 sm:ml-4 space-y-8">
+        <!-- Item 1 -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-600 ring-4 ring-white shadow-sm"></span>
+          <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm hover:border-accent-200 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-50 text-accent-700">Leadership &bull; 2025 – 2026</span>
+              <span class="text-xs font-medium text-zinc-400">Media &amp; Photography Club</span>
+            </div>
+            <h3 class="text-lg font-bold text-zinc-900">Vice-Captain, Media Club</h3>
+            <p class="text-sm text-zinc-600 mt-1 leading-relaxed">
+              Led a 14-member student crew covering major school events including Speech Day and Teachers’ Day. Organized peer workshops on composition, colour grading, and layout basics for Secondary 1–2 juniors.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-white shadow-sm"></span>
+          <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm hover:border-accent-200 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Competition &bull; 2026</span>
+              <span class="text-xs font-medium text-zinc-400">National Youth Design Challenge</span>
+            </div>
+            <h3 class="text-lg font-bold text-zinc-900">Finalist — Sustainable Packaging Poster Series</h3>
+            <p class="text-sm text-zinc-600 mt-1 leading-relaxed">
+              Shortlisted among the top 15 entries nationwide for a three-poster campaign encouraging reusable lunchboxes in school canteens, using bold typography and minimalist iconography.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-zinc-400 ring-4 ring-white shadow-sm"></span>
+          <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm hover:border-accent-200 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Values in Action &bull; 2025</span>
+              <span class="text-xs font-medium text-zinc-400">Community Service</span>
+            </div>
+            <h3 class="text-lg font-bold text-zinc-900">Digital Literacy Volunteer for Seniors</h3>
+            <p class="text-sm text-zinc-600 mt-1 leading-relaxed">
+              Designed large-print step-by-step visual guides (WhatsApp scam checks &amp; Singpass basics) and conducted 12 hours of hands-on sessions at the neighbourhood community centre.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Skills & Tools Strip -->
+      <div class="mt-12 p-6 rounded-2xl bg-zinc-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-accent-100">Core Tools &amp; Interests</h4>
+          <p class="text-xs sm:text-sm text-zinc-300 mt-1">Self-taught and classroom foundations ready to build on in polytechnic.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium">Adobe Illustrator</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium">Adobe Photoshop</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium">CapCut / Premiere Pro</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium">Figma Basics</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium">Canva</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-medium">DSLR Photography</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="bg-white border-t border-zinc-200/80 py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent-600 mb-2">Endorsements</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">Teacher &amp; Mentor Testimonials</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <blockquote class="p-6 sm:p-8 rounded-2xl bg-[#fafafa] border border-zinc-200/80 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <svg class="w-8 h-8 text-accent-500/40" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+                “Jamie consistently approaches design briefs with curiosity and empathy. When our Media Club needed a cohesive visual identity for Open House on a tight deadline, Jamie stepped up, delegated clearly, and delivered work that felt genuinely student-friendly and polished.”
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-zinc-200 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-accent-100 text-accent-700 font-bold text-sm flex items-center justify-center">ML</div>
+              <div>
+                <p class="text-sm font-bold text-zinc-900">Ms. Mei Ling Ong</p>
+                <p class="text-xs text-zinc-500">Teacher-in-Charge, Media &amp; Photography Club</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="p-6 sm:p-8 rounded-2xl bg-[#fafafa] border border-zinc-200/80 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <svg class="w-8 h-8 text-accent-500/40" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+                “What sets Jamie apart is the willingness to iterate. Rather than stopping at a first draft, Jamie actively asks for critique, documents every revision, and makes sure the final visual communicates clearly to its target audience.”
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-zinc-200 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-zinc-200 text-zinc-700 font-bold text-sm flex items-center justify-center">DR</div>
+              <div>
+                <p class="text-sm font-bold text-zinc-900">Mr. Daniel Raj</p>
+                <p class="text-xs text-zinc-500">Art &amp; Design Subject Mentor (Sample Endorsement)</p>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="bg-zinc-950 text-zinc-400 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between gap-8">
+      <div class="space-y-2 max-w-md">
+        <p class="text-white font-bold text-lg">Jamie Tan</p>
+        <p class="text-sm leading-relaxed">
+          Thank you for reviewing my Poly EAE portfolio for the <span class="text-zinc-200">Diploma in Visual Communication</span>.
+        </p>
+        <p class="text-xs text-zinc-500 pt-2">
+          Note: This is a fictional <strong class="text-zinc-400">Sample Concept • Poly EAE</strong> portfolio template built for demonstration purposes.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <p class="text-xs font-bold uppercase tracking-wider text-zinc-500">Placeholder Contact</p>
+        <p>Email: <a href="mailto:jamietan.sample@example.com" class="text-zinc-200 hover:text-accent-100 underline underline-offset-4">jamietan.sample@example.com</a></p>
+        <p>Location: Singapore</p>
+        <p>PDF Portfolio: <span class="text-zinc-500">Available upon interview request</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-zinc-950/60 modal-backdrop">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-zinc-200 p-6 sm:p-8 space-y-6">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-2 pr-8">
+        <span id="modalCategory" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-accent-50 text-accent-700"></span>
+        <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-zinc-900"></h3>
+        <p id="modalMeta" class="text-xs font-medium text-zinc-500"></p>
+      </div>
+
+      <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200">
+        <img id="modalImage" src="" alt="Project Preview" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">1. Problem</p>
+          <p id="modalProblem" class="text-xs sm:text-sm text-zinc-700 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-accent-600">2. Process</p>
+          <p id="modalProcess" class="text-xs sm:text-sm text-zinc-700 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-accent-50/60 border border-accent-100 space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-accent-700">3. Outcome</p>
+          <p id="modalOutcome" class="text-xs sm:text-sm text-zinc-800 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button id="closeModalFooterBtn" type="button" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-accent-600 transition">
+          Back to Portfolio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample Student Projects Data
+    const projects = [
+      {
+        id: 'open-house-rebrand',
+        title: 'School Open House Visual Identity',
+        category: 'Brand Design',
+        year: '2026 • Media Club Project',
+        summary: 'Cohesive poster, lanyard, and Instagram carousel kit created to welcome prospective Sec 1 students.',
+        image: 'https://placehold.co/800x500/eef2ff/4338ca?text=Open+House+Visual+Identity',
+        problem: 'Previous Open House materials looked mismatched across departments, making signage hard for visiting parents to follow.',
+        process: 'Developed a modular 2-colour grid system, sketched custom directional icons, and tested legibility at poster distance with peers.',
+        outcome: 'Adopted across 6 campus booths and 12 Instagram posts; booth check-in queries dropped noticeably on event day.'
+      },
+      {
+        id: 'bring-your-own',
+        title: 'BYO Canteen Poster Series',
+        category: 'Brand Design',
+        year: '2026 • Competition Finalist',
+        summary: 'A three-poster awareness campaign nudging students to bring reusable lunchboxes during recess.',
+        image: 'https://placehold.co/800x500/fef3c7/92400e?text=BYO+Canteen+Poster+Series',
+        problem: 'Students ignored text-heavy recycling notices pasted near canteen bins because they felt preachy and cluttered.',
+        process: 'Used witty headlines, bold high-contrast typography, and clean flat illustrations inspired by classic food packaging.',
+        outcome: 'Shortlisted as a Top 15 Finalist at the National Youth Design Challenge and displayed along the school foyer.'
+      },
+      {
+        id: 'voices-of-the-estate',
+        title: 'Voices of the Estate',
+        category: 'Photography',
+        year: '2025 • Personal Photo Essay',
+        summary: 'A 10-frame documentary series capturing morning routines of hawkers and retirees in my neighbourhood.',
+        image: 'https://placehold.co/800x500/e4e4e7/18181b?text=Voices+of+the+Estate+%28Photo+Series%29',
+        problem: 'Wanted to tell a local community story without staged portraits, focusing on candid light and authentic spaces.',
+        process: 'Shot over four weekends between 6:30–8:30 AM using a 35mm prime lens; edited tones in Lightroom for natural warmth.',
+        outcome: 'Featured in the school’s annual digital yearbook and sparked positive feedback from featured stallholders.'
+      },
+      {
+        id: 'disconnect-short',
+        title: '“Disconnect” — 90-Second Awareness Reel',
+        category: 'Short Film',
+        year: '2025 • School Values Campaign',
+        summary: 'A vertical short film showing how constant phone notifications interrupt everyday conversations.',
+        image: 'https://placehold.co/800x500/dcfce7/166534?text=Disconnect+Short+Film',
+        problem: 'Student assembly announcements about screen fatigue often lost attention within the first 15 seconds.',
+        process: 'Storyboarded a silent visual narrative driven by sound effects (pings, buzzes, abrupt silence) and edited fast cuts in CapCut.',
+        outcome: 'Screened during morning assembly and shared on the school’s social feed with strong peer engagement.'
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map(p => `
+        <article
+          class="project-card group cursor-pointer rounded-2xl bg-white border border-zinc-200/80 overflow-hidden shadow-sm hover:shadow-md hover:border-accent-200 transition flex flex-col"
+          onclick="openModal('${p.id}')"
+        >
+          <div class="aspect-[16/10] overflow-hidden bg-zinc-100 relative">
+            <img
+              src="${p.image}"
+              onerror="this.src='https://placehold.co/800x500/f4f4f5/52525b?text=Project+Preview'"
+              alt="${p.title}"
+              class="project-img w-full h-full object-cover transition duration-500"
+            />
+            <span class="absolute top-3 left-3 text-[11px] font-semibold px-3 py-1 rounded-full bg-white/95 text-zinc-800 shadow-sm">
+              ${p.category}
+            </span>
+          </div>
+          <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+            <div class="space-y-1.5">
+              <p class="text-xs font-medium text-zinc-400">${p.year}</p>
+              <h3 class="text-lg sm:text-xl font-bold text-zinc-900 group-hover:text-accent-600 transition">${p.title}</h3>
+              <p class="text-sm text-zinc-600 leading-relaxed">${p.summary}</p>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-accent-600">
+              View Problem &rarr; Process &rarr; Outcome
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter handling
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-zinc-900', 'text-white');
+          b.classList.add('bg-zinc-100', 'text-zinc-600');
+        });
+        btn.classList.remove('bg-zinc-100', 'text-zinc-600');
+        btn.classList.add('bg-zinc-900', 'text-white');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Modal handling
+    const modal = document.getElementById('projectModal');
+    function openModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalMeta').textContent = p.year;
+      document.getElementById('modalImage').src = p.image;
+      document.getElementById('modalProblem').textContent = p.problem;
+      document.getElementById('modalProcess').textContent = p.process;
+      document.getElementById('modalOutcome').textContent = p.outcome;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('closeModalFooterBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Mobile Menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initial render
+    renderProjects();
+  </script>
+</body>
+</html>
