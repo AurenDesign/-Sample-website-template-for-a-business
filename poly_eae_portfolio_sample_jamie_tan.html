@@ -29,7 +29,6 @@
     }
   </script>
   <style>
-    /* Subtle custom scrollbar and modal transitions */
     body {
       background-color: #fafafa;
       color: #18181b;
@@ -122,15 +121,15 @@
           </div>
         </div>
 
-        <!-- Right Visual Card -->
+        <!-- Right Visual Card (Photo 1: Smiling woman holding orange folder) -->
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden bg-white border border-zinc-200 shadow-lg p-3">
             <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-100 relative">
               <img
-                src="https://placehold.co/600x750/e0e7ff/3730a3?text=Jamie+Tan%0AStudent+Portrait"
-                onerror="this.src='https://placehold.co/600x750/e0e7ff/3730a3?text=Portrait'"
-                alt="Jamie Tan Student Portrait Placeholder"
-                class="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/600x750/e0e7ff/3730a3?text=Jamie+Tan%0AStudent+Portrait'"
+                alt="Jamie Tan Student Portrait"
+                class="w-full h-full object-cover object-top"
               />
               <!-- Floating Assessor Quick-Glance Card -->
               <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-sm border border-zinc-200/80 shadow-md grid grid-cols-3 divide-x divide-zinc-200 text-center">
@@ -176,7 +175,7 @@
 
         <!-- Projects Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="projectsGrid">
-          <!-- Populated dynamically via JS for clean modal integration -->
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
@@ -192,7 +191,6 @@
       </div>
 
       <div class="relative border-l-2 border-zinc-200 ml-3 sm:ml-4 space-y-8">
-        <!-- Item 1 -->
         <div class="relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-600 ring-4 ring-white shadow-sm"></span>
           <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm hover:border-accent-200 transition">
@@ -207,7 +205,6 @@
           </div>
         </div>
 
-        <!-- Item 2 -->
         <div class="relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-white shadow-sm"></span>
           <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm hover:border-accent-200 transition">
@@ -222,7 +219,6 @@
           </div>
         </div>
 
-        <!-- Item 3 -->
         <div class="relative pl-7 sm:pl-10">
           <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-zinc-400 ring-4 ring-white shadow-sm"></span>
           <div class="p-5 sm:p-6 rounded-2xl bg-white border border-zinc-200/80 shadow-sm hover:border-accent-200 transition">
@@ -238,7 +234,6 @@
         </div>
       </div>
 
-      <!-- Compact Skills & Tools Strip -->
       <div class="mt-12 p-6 rounded-2xl bg-zinc-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h4 class="text-sm font-bold uppercase tracking-wider text-accent-100">Core Tools &amp; Interests</h4>
@@ -369,7 +364,6 @@
   </div>
 
   <script>
-    // Sample Student Projects Data
     const projects = [
       {
         id: 'open-house-rebrand',
@@ -377,7 +371,7 @@
         category: 'Brand Design',
         year: '2026 • Media Club Project',
         summary: 'Cohesive poster, lanyard, and Instagram carousel kit created to welcome prospective Sec 1 students.',
-        image: 'https://placehold.co/800x500/eef2ff/4338ca?text=Open+House+Visual+Identity',
+        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80',
         problem: 'Previous Open House materials looked mismatched across departments, making signage hard for visiting parents to follow.',
         process: 'Developed a modular 2-colour grid system, sketched custom directional icons, and tested legibility at poster distance with peers.',
         outcome: 'Adopted across 6 campus booths and 12 Instagram posts; booth check-in queries dropped noticeably on event day.'
@@ -388,7 +382,7 @@
         category: 'Brand Design',
         year: '2026 • Competition Finalist',
         summary: 'A three-poster awareness campaign nudging students to bring reusable lunchboxes during recess.',
-        image: 'https://placehold.co/800x500/fef3c7/92400e?text=BYO+Canteen+Poster+Series',
+        image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80',
         problem: 'Students ignored text-heavy recycling notices pasted near canteen bins because they felt preachy and cluttered.',
         process: 'Used witty headlines, bold high-contrast typography, and clean flat illustrations inspired by classic food packaging.',
         outcome: 'Shortlisted as a Top 15 Finalist at the National Youth Design Challenge and displayed along the school foyer.'
@@ -399,7 +393,7 @@
         category: 'Photography',
         year: '2025 • Personal Photo Essay',
         summary: 'A 10-frame documentary series capturing morning routines of hawkers and retirees in my neighbourhood.',
-        image: 'https://placehold.co/800x500/e4e4e7/18181b?text=Voices+of+the+Estate+%28Photo+Series%29',
+        image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
         problem: 'Wanted to tell a local community story without staged portraits, focusing on candid light and authentic spaces.',
         process: 'Shot over four weekends between 6:30–8:30 AM using a 35mm prime lens; edited tones in Lightroom for natural warmth.',
         outcome: 'Featured in the school’s annual digital yearbook and sparked positive feedback from featured stallholders.'
@@ -410,7 +404,7 @@
         category: 'Short Film',
         year: '2025 • School Values Campaign',
         summary: 'A vertical short film showing how constant phone notifications interrupt everyday conversations.',
-        image: 'https://placehold.co/800x500/dcfce7/166534?text=Disconnect+Short+Film',
+        image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80',
         problem: 'Student assembly announcements about screen fatigue often lost attention within the first 15 seconds.',
         process: 'Storyboarded a silent visual narrative driven by sound effects (pings, buzzes, abrupt silence) and edited fast cuts in CapCut.',
         outcome: 'Screened during morning assembly and shared on the school’s social feed with strong peer engagement.'
@@ -452,7 +446,6 @@
       `).join('');
     }
 
-    // Filter handling
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => {
@@ -465,7 +458,6 @@
       });
     });
 
-    // Modal handling
     const modal = document.getElementById('projectModal');
     function openModal(id) {
       const p = projects.find(item => item.id === id);
@@ -497,7 +489,6 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // Mobile Menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -507,7 +498,6 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Initial render
     renderProjects();
   </script>
 </body>
