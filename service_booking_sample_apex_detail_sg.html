@@ -166,28 +166,24 @@
             </div>
           </div>
 
-          <!-- Stylized Studio Showcase Card (Inline SVG) -->
+          <!-- Studio Showcase Card -->
           <div class="lg:col-span-5">
-            <div class="rounded-3xl bg-gradient-to-br from-slatex-900 via-slate-800 to-tealx-700 p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <div class="rounded-3xl bg-gradient-to-br from-slatex-900 via-slate-800 to-tealx-700 p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
               <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-tealx-500/20 blur-2xl"></div>
-              <div class="relative z-10 space-y-6">
+              <div class="relative z-10 space-y-5">
                 <div class="flex items-center justify-between">
                   <span class="px-3 py-1 rounded-full bg-white/10 text-tealx-100 text-[11px] font-semibold">Studio Protection Spec</span>
                   <span class="text-xs font-mono text-tealx-100/80">9H SiO2</span>
                 </div>
 
-                <!-- Clean Car Silhouette SVG -->
-                <div class="py-4">
-                  <svg class="w-full h-36 text-tealx-100/90" viewBox="0 0 360 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M28 84H56M104 84H252M300 84H332" stroke-opacity="0.35" />
-                    <path d="M34 80L48 58C54 50 64 46 76 46H118L152 24C160 19 170 16 182 16H236C252 16 266 24 276 38L290 48L318 54C326 56 332 63 332 72V80" />
-                    <circle cx="80" cy="84" r="22" stroke="#14b8a6" stroke-width="3" />
-                    <circle cx="80" cy="84" r="9" />
-                    <circle cx="276" cy="84" r="22" stroke="#14b8a6" stroke-width="3" />
-                    <circle cx="276" cy="84" r="9" />
-                    <path d="M126 46H268" stroke-opacity="0.5" />
-                    <path d="M188 18V46" stroke-opacity="0.4" />
-                  </svg>
+                <!-- Studio Detailing Photo -->
+                <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-900/50 border border-white/10">
+                  <img
+                    src="./images/apex-hero-foam-wash.jpg"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 500%22><rect width=%22800%22 height=%22500%22 fill=%22%230f172a%22/></svg>'"
+                    alt="Apex Detail SG snow foam wash and ceramic gloss treatment"
+                    class="w-full h-full object-cover"
+                  />
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 text-xs">
@@ -304,19 +300,29 @@
           <!-- Card 1: Exterior Paint Correction -->
           <div class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 shadow-sm">
             <div class="grid grid-cols-2 h-52 sm:h-60">
-              <div class="bg-gradient-to-br from-slate-500 to-slate-600 p-5 flex flex-col justify-between text-white relative">
-                <span class="self-start px-2.5 py-1 rounded-full bg-black/30 text-[11px] font-bold uppercase tracking-wider">Before</span>
-                <svg class="w-16 h-16 mx-auto text-white/30" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 64 64">
-                  <path d="M12 20c8 4 16-4 24 0s16-4 20 0M10 34c10 6 18-6 28 0s14-4 18 0M14 48c8 4 16-4 24 0" />
-                </svg>
-                <p class="text-xs font-medium text-white/90">Swirl marks &amp; dull haze</p>
+              <div class="relative overflow-hidden bg-slate-800">
+                <img
+                  src="./images/apex-paint-before.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 500%22><rect width=%22500%22 height=%22500%22 fill=%22%23475569%22/></svg>'"
+                  alt="Before exterior wash and paint correction"
+                  class="w-full h-full object-cover brightness-75 saturate-50"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 sm:p-5 flex flex-col justify-between text-white">
+                  <span class="self-start px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider">Before</span>
+                  <p class="text-xs font-medium text-white/95">Swirl marks &amp; dull haze</p>
+                </div>
               </div>
-              <div class="bg-gradient-to-br from-slatex-900 via-tealx-700 to-tealx-500 p-5 flex flex-col justify-between text-white relative border-l-2 border-white">
-                <span class="self-start px-2.5 py-1 rounded-full bg-tealx-600 text-[11px] font-bold uppercase tracking-wider">After</span>
-                <svg class="w-16 h-16 mx-auto text-tealx-100" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 64 64">
-                  <path d="M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6 6-18z" />
-                </svg>
-                <p class="text-xs font-semibold text-tealx-50">Mirror 9H ceramic gloss</p>
+              <div class="relative overflow-hidden bg-slate-900 border-l-2 border-white">
+                <img
+                  src="./images/apex-paint-after.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 500%22><rect width=%22500%22 height=%22500%22 fill=%22%230f172a%22/></svg>'"
+                  alt="After 9H ceramic coating mirror gloss finish"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent p-4 sm:p-5 flex flex-col justify-between text-white">
+                  <span class="self-start px-2.5 py-1 rounded-full bg-tealx-600 text-[11px] font-bold uppercase tracking-wider">After</span>
+                  <p class="text-xs font-semibold text-tealx-50">Mirror 9H ceramic gloss</p>
+                </div>
               </div>
             </div>
             <div class="p-6 flex items-center justify-between gap-4">
@@ -330,22 +336,29 @@
           <!-- Card 2: Interior Leather Restoration -->
           <div class="rounded-3xl border border-slate-200 overflow-hidden bg-slate-50 shadow-sm">
             <div class="grid grid-cols-2 h-52 sm:h-60">
-              <div class="bg-gradient-to-br from-stone-400 to-stone-600 p-5 flex flex-col justify-between text-white relative">
-                <span class="self-start px-2.5 py-1 rounded-full bg-black/30 text-[11px] font-bold uppercase tracking-wider">Before</span>
-                <svg class="w-16 h-16 mx-auto text-white/35" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 64 64">
-                  <circle cx="24" cy="24" r="6" />
-                  <circle cx="42" cy="36" r="8" />
-                  <circle cx="28" cy="44" r="4" />
-                </svg>
-                <p class="text-xs font-medium text-white/90">Shiny grease &amp; coffee stains</p>
+              <div class="relative overflow-hidden bg-stone-700">
+                <img
+                  src="./images/apex-interior-leather.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 500%22><rect width=%22500%22 height=%22500%22 fill=%22%2357534e%22/></svg>'"
+                  alt="Before interior cabin deep clean"
+                  class="w-full h-full object-cover brightness-75 saturate-50 scale-110"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 sm:p-5 flex flex-col justify-between text-white">
+                  <span class="self-start px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-sm text-[11px] font-bold uppercase tracking-wider">Before</span>
+                  <p class="text-xs font-medium text-white/95">Shiny grease &amp; coffee stains</p>
+                </div>
               </div>
-              <div class="bg-gradient-to-br from-slatex-900 to-slate-700 p-5 flex flex-col justify-between text-white relative border-l-2 border-white">
-                <span class="self-start px-2.5 py-1 rounded-full bg-tealx-600 text-[11px] font-bold uppercase tracking-wider">After</span>
-                <svg class="w-16 h-16 mx-auto text-tealx-100" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 64 64">
-                  <rect x="14" y="18" width="36" height="28" rx="6" />
-                  <path d="M24 32l6 6 12-12" />
-                </svg>
-                <p class="text-xs font-semibold text-tealx-50">Matte sanitized leather</p>
+              <div class="relative overflow-hidden bg-slate-900 border-l-2 border-white">
+                <img
+                  src="./images/apex-interior-leather.jpg"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 500%22><rect width=%22500%22 height=%22500%22 fill=%22%230f172a%22/></svg>'"
+                  alt="After sanitized matte leather cabin restoration"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent p-4 sm:p-5 flex flex-col justify-between text-white">
+                  <span class="self-start px-2.5 py-1 rounded-full bg-tealx-600 text-[11px] font-bold uppercase tracking-wider">After</span>
+                  <p class="text-xs font-semibold text-tealx-50">Matte sanitized leather</p>
+                </div>
               </div>
             </div>
             <div class="p-6 flex items-center justify-between gap-4">
